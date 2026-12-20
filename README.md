@@ -43,4 +43,4 @@ See [INTEGRATIONS_AND_SECURITY.md](INTEGRATIONS_AND_SECURITY.md) for setup, secu
 GitHub Pages source must be set to GitHub Actions. Follow [INTEGRATIONS_AND_SECURITY.md](INTEGRATIONS_AND_SECURITY.md) before enabling public AI usage.
 
 ## Payments
-A dedicated MILKY WAY billing schema with owner-only read policies is deployed. Paddle Billing is the recommended Merchant of Record for an Algeria-based software seller, subject to Paddle onboarding approval. Checkout and live payments are deliberately disabled until account credentials, price IDs, verified webhook processing and sandbox lifecycle tests are complete. See [BILLING_AND_WHITE_LABEL.md](BILLING_AND_WHITE_LABEL.md).
+Dedicated billing tables, the authenticated Paddle checkout endpoint, and a signature-verified Paddle webhook endpoint are deployed. The pricing UI is in place. Paddle onboarding, API secrets, Sandbox price IDs, webhook setup and end-to-end testing remain required; no real payments are enabled. Weighted generation credits are reserved atomically on the server. See [BILLING_AND_WHITE_LABEL.md](BILLING_AND_WHITE_LABEL.md).
