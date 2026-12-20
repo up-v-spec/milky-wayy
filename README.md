@@ -17,7 +17,7 @@ A mobile-first creative workspace for managing projects and private media assets
 ## AI provider connections
 The server adapter supports:
 - Images: fal.ai FLUX Pro.
-- Video generation: fal.ai Kling queue.
+- Video generation: fal.ai Kling v3 Standard queue.
 - Voice: ElevenLabs multilingual text-to-speech.
 
 **Live generation requires provider credentials.** Set `FAL_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_DEFAULT_VOICE_ID`, and the exact `MW_ALLOWED_ORIGINS` in Supabase Edge Function Secrets. These credentials are not present in this repository and must never be added to browser code. Test provider jobs and billing limits before enabling generation to end users.
