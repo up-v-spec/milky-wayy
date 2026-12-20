@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;colo
 <section id="studio"><div class="section-head"><div><div class="eyebrow">THE CREATIVE TOOLKIT</div><h2>Everything starts here.</h2></div><p>One workspace. Many possibilities.</p></div>
 <div class="grid">
 <article class="tool"><div class="glyph">✦</div><h3>Image generation</h3><p>Create original visual concepts from text prompts.</p><span class="tag">AI engine connection pending</span></article>
-<article class="tool"><div class="glyph">◉</div><h3>Image editing</h3><p>Prepare, refine and organize visual assets.</p><span class="tag">Editor roadmap</span></article>
+<article class="tool"><div class="glyph">◉</div><h3>Image editing</h3><p>Adjust brightness, contrast and saturation, then export or save to your private library.</p><button class="btn small" style="margin-top:13px" onclick="openImageEditor()">Launch image editor</button></article>
 <article class="tool"><div class="glyph">▶</div><h3>Video studio</h3><p>Plan, assemble and export video projects.</p><span class="tag">Render engine connection pending</span></article>
 <article class="tool"><div class="glyph">♫</div><h3>Audio studio</h3><p>Explore voice, sound and audio production.</p><span class="tag">Provider connection pending</span></article>
 <article class="tool"><div class="glyph">⌘</div><h3>Landing page builder</h3><p>Design a responsive page with a visual drag-and-drop editor.</p><button class="btn small" style="margin-top:13px" onclick="openBuilder()">Launch page builder</button></article>
@@ -47,6 +47,7 @@ footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;colo
 </section>
 <section class="banner" id="about"><div><div class="eyebrow">BUILT FOR CREATORS</div><h2>Make room for imagination.</h2><p>MILKY WAY is growing into a connected creative workspace, one tested capability at a time.</p></div><span class="status"><span class="dot ok"></span>Early access build</span></section>
 </main><footer>© <span id="year"></span> MILKY WAY. A universe of creativity.</footer>
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Image editor"><div class="modal-card"><div class="modal-head"><strong>◉ MILKY WAY · Image editor</strong><button class="close" onclick="closeImageEditor()">Close</button></div><div class="modal-body" style="background:#101010;color:white;padding:16px;overflow:auto"><div class="formrow"><input id="editImageFile" class="field" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button class="btn" onclick="loadEditImage()">Load image</button><button class="btn secondary" onclick="resetImageFilters()">Reset</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0"><label>Brightness <input id="imgBright" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label><label>Contrast <input id="imgContrast" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label><label>Saturation <input id="imgSaturate" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label></div><div style="min-height:220px;display:grid;place-items:center;background:#080808;border:1px solid #333;border-radius:10px;padding:10px"><canvas id="imageCanvas" style="max-width:100%;max-height:52vh"></canvas><div id="imageEditorHint" class="empty">Choose an image to begin editing.</div></div><div class="formrow" style="margin-top:14px"><button class="btn" onclick="downloadEditedImage()">Download PNG</button><button class="btn secondary" onclick="saveEditedImage()">Save to my assets</button></div><div id="imageEditorMessage" class="message" aria-live="polite"></div></div></div></div>
 <div class="modal" id="builderModal" role="dialog" aria-modal="true" aria-label="Landing page editor"><div class="modal-card"><div class="modal-head"><strong>✦ MILKY WAY · Landing page builder</strong><div style="display:flex;gap:8px"><button class="btn small" onclick="saveBuilder()">Save project</button><button class="close" onclick="closeBuilder()">Close</button></div></div><div class="modal-body"><div id="gjs"></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/grapesjs@0.22.13/dist/grapes.min.js"></script>
@@ -65,6 +66,37 @@ async function signOut(){await db.auth.signOut();setMessage('authMessage','You h
 function updateAuthUI(){const signed=!!currentUser;document.getElementById('authPanel').hidden=signed;document.getElementById('projectPanel').hidden=!signed;document.getElementById('authStatus').innerHTML=signed?'<span class="dot ok"></span><span>Signed in · '+escapeHtml(currentUser.email||'Account')+'</span>':'<span class="dot"></span><span>Not signed in</span>';if(signed){loadProjects();loadAssets();loadAssetProjectOptions()}}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function loadProjects(){const list=document.getElementById('projectList');list.innerHTML='<div class="empty">Loading…</div>';const {data,error}=await db.from('mw_projects').select('id,name,project_type,updated_at').order('updated_at',{ascending:false});if(error){list.innerHTML='<div class="empty">Could not load projects: '+escapeHtml(error.message)+'</div>';return}if(!data.length){list.innerHTML='<div class="empty">No projects yet. Create your first project above.</div>';return}list.innerHTML=data.map(p=>'<article class="project"><h3>'+escapeHtml(p.name)+'</h3><small>'+escapeHtml(p.project_type)+' · '+new Date(p.updated_at).toLocaleDateString()+'</small><div class="project-actions"><button class="btn small" onclick="openSavedBuilder(\''+p.id+'\')">Open in builder</button><button class="btn secondary small" onclick="deleteProject(\''+p.id+'\')">Delete</button></div></article>').join('')}
+let editImageSource=null,editImageObjectUrl=null;
+function openImageEditor(){document.getElementById('imageModal').classList.add('open')}
+function closeImageEditor(){document.getElementById('imageModal').classList.remove('open')}
+function loadEditImage(){
+ const file=document.getElementById('editImageFile').files?.[0];if(!file){document.getElementById('imageEditorMessage').textContent='Choose an image first.';return}
+ if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)||file.size>20*1024*1024){document.getElementById('imageEditorMessage').textContent='Choose PNG, JPEG, WEBP or GIF up to 20 MB.';return}
+ if(editImageObjectUrl)URL.revokeObjectURL(editImageObjectUrl);
+ editImageObjectUrl=URL.createObjectURL(file);const img=new Image();
+ img.onload=()=>{editImageSource=img;const canvas=document.getElementById('imageCanvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;document.getElementById('imageEditorHint').hidden=true;applyImageFilters();document.getElementById('imageEditorMessage').textContent='Image loaded. Adjust the controls, then download or save.'};
+ img.onerror=()=>document.getElementById('imageEditorMessage').textContent='Could not read this image.';
+ img.src=editImageObjectUrl;
+}
+function applyImageFilters(){
+ if(!editImageSource)return;const canvas=document.getElementById('imageCanvas'),ctx=canvas.getContext('2d');
+ ctx.filter='brightness('+document.getElementById('imgBright').value+'%) contrast('+document.getElementById('imgContrast').value+'%) saturate('+document.getElementById('imgSaturate').value+'%)';
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(editImageSource,0,0,canvas.width,canvas.height);ctx.filter='none';
+}
+function resetImageFilters(){['imgBright','imgContrast','imgSaturate'].forEach(id=>document.getElementById(id).value=100);applyImageFilters()}
+function editedImageBlob(){return new Promise(resolve=>document.getElementById('imageCanvas').toBlob(resolve,'image/png'))}
+async function downloadEditedImage(){if(!editImageSource){document.getElementById('imageEditorMessage').textContent='Load an image first.';return}const blob=await editedImageBlob();if(!blob){document.getElementById('imageEditorMessage').textContent='Could not export image.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='milky-way-edited.png';a.click();URL.revokeObjectURL(url)}
+async function saveEditedImage(){
+ if(!currentUser){document.getElementById('imageEditorMessage').textContent='Sign in before saving to your assets.';return}
+ if(!editImageSource){document.getElementById('imageEditorMessage').textContent='Load an image first.';return}
+ const blob=await editedImageBlob();if(!blob){document.getElementById('imageEditorMessage').textContent='Could not export image.';return}
+ const path=currentUser.id+'/'+crypto.randomUUID()+'-edited.png';document.getElementById('imageEditorMessage').textContent='Saving edited image…';
+ const {data,error}=await db.storage.from('milky-way-assets').upload(path,blob,{contentType:'image/png',upsert:false});
+ if(error){document.getElementById('imageEditorMessage').textContent='Save failed: '+error.message;return}
+ const {error:rowError}=await db.from('mw_assets').insert({user_id:currentUser.id,bucket_id:'milky-way-assets',object_path:data.path,asset_type:'image',mime_type:'image/png',size_bytes:blob.size,metadata:{original_name:'milky-way-edited.png',edited:true}});
+ if(rowError){await db.storage.from('milky-way-assets').remove([data.path]);document.getElementById('imageEditorMessage').textContent='Could not save asset record: '+rowError.message;return}
+ document.getElementById('imageEditorMessage').textContent='Edited image saved to your private assets.';loadAssets();
+}
 async function loadAssetProjectOptions(){
  const sel=document.getElementById('assetProject'); if(!sel||!currentUser)return;
  const {data,error}=await db.from('mw_projects').select('id,name').order('name');
