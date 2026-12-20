@@ -1,48 +1,82 @@
 # MILKY WAY Billing & Provider Architecture
 
-## Merchant location and provider decision
-The operator is based in Algeria. Stripe's published supported-country list does not include Algeria, so do not build the production merchant account around Stripe unless the business is later legally registered in a supported country. Paddle's supplier eligibility page excludes a defined list of restricted territories and does not list Algeria; its developer documentation supports global software sales and Merchant-of-Record tax handling. Final onboarding and payout eligibility remains subject to Paddle verification and approval.
+## Payment provider decision
+The operator is based in Algeria. Paddle's current supplier eligibility page lists restricted countries and does not include Algeria, but final onboarding and payout eligibility is subject to Paddle's approval and payout verification. Stripe's supported merchant-country list does not currently include Algeria.
+- Recommended provider: Paddle Billing, subject to account approval.
+- Merchant of Record for SaaS / digital software, recurring subscriptions, checkout, tax handling and adjustment workflow.
+- Current published pay-as-you-go price: 5% + $0.50 per transaction; verify current pricing before launch.
+- Paddle seller payouts are issued monthly. The published help article describes a minimum threshold of $100 (configurable), payment by the 15th, and wire transfer or Payoneer options. The payout currency list does not include DZD, so confirm bank/SWIFT acceptance and conversion charges directly with Paddle and your bank before relying on payouts.
+- Never bypass country restrictions with false business details, borrowed accounts, VPNs or a nominee.
 
-Recommended primary provider: **Paddle Billing**.
-- Merchant of Record for SaaS subscriptions and digital software.
-- Global checkout, recurring subscriptions, tax/VAT handling, fraud and chargeback workflow.
-- Published pay-as-you-go fee: 5% + $0.50 per checkout transaction; verify current pricing before launch.
-- Do not use Lemon Squeezy for a new integration without checking current onboarding status; current support information is changing.
-- Do not bypass country restrictions with false business details, borrowed accounts, VPNs, or a nominee.
+Official references:
+- Supplier eligibility: https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle
+- Payouts: https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid
+- Payout currencies: https://www.paddle.com/help/manage/get-paid/can-i-be-paid-in-my-local-currency
+- Identity verification: https://www.paddle.com/help/start/account-verification/what-is-identity-verification
 
-## Database foundation deployed
-Dedicated MILKY WAY billing tables, separate from the pre-existing application's public.subscriptions:
+## Deployed billing foundation
+Dedicated MILKY WAY tables, separate from the other application's existing public.subscriptions:
 - mw_billing_customers
 - mw_billing_subscriptions
 - mw_billing_orders
 - mw_billing_webhook_events
+- mw_billing_adjustments
 
-RLS is enabled. Authenticated users can only SELECT their own customer, subscription, and order records. Browser INSERT/UPDATE/DELETE grants are revoked. Webhook event records are not readable by end users. Server-side service role is required for billing writes.
+RLS is enabled. Authenticated users can SELECT only their own customer, subscription, order and adjustment rows. Browser INSERT/UPDATE/DELETE grants are revoked. Webhook event rows are not readable by end users. Billing writes use the server-only Supabase service role.
 
-## Required Paddle account setup
-1. Create a Paddle account as a software/SaaS merchant using accurate legal and bank details. Complete business and identity verification.
-2. Create a Sandbox first. Create products and recurring prices for Creator, Studio, and Enterprise. Record each price ID.
-3. Create a restricted sandbox API key and a client-side token. Create a notification destination for the MILKY WAY webhook endpoint and copy its endpoint secret.
-4. Configure these Supabase Edge Function secrets (never put API key or webhook secret in GitHub or browser code): PADDLE_API_KEY, PADDLE_CLIENT_TOKEN, PADDLE_WEBHOOK_SECRET, PADDLE_ENV=sandbox, PADDLE_PRICE_CREATOR, PADDLE_PRICE_STUDIO, PADDLE_PRICE_ENTERPRISE, MW_ALLOWED_ORIGINS.
-5. Add the webhook URL in Paddle Notifications and subscribe at minimum to transaction.completed, transaction.payment_failed, subscription.created, subscription.updated, subscription.canceled.
-6. Test successful checkout, declined payment, duplicate webhook delivery, forged signature, cancellation, renewal, upgrade/downgrade, refund and dispute in Sandbox. Only then request live approval and switch to live credentials.
+## Deployed server endpoints
+- Checkout: https://ztmjdtysyiplehjsjrev.supabase.co/functions/v1/paddle-checkout (JWT verification enabled). It accepts only an authenticated user's plan code and maps it to a server-side Paddle price ID; the browser cannot supply an arbitrary price or user ID.
+- Webhook: https://ztmjdtysyiplehjsjrev.supabase.co/functions/v1/paddle-webhook (JWT verification disabled because Paddle does not send Supabase JWTs). The endpoint validates the Paddle-Signature HMAC against the raw body, checks the timestamp (300-second tolerance), compares signatures in constant time and deduplicates event IDs.
+- Subscription entitlement is read from verified rows in mw_billing_subscriptions, not from client-editable fields.
+- Adjustment events are recorded separately; refund status is not treated as final until Paddle approves it. Chargebacks are recorded as disputes.
+
+The checkout UI and both server endpoints are deployed, but payment is not live. No Paddle account, API key, client token, plan price IDs or notification secret has been supplied/configured. The checkout endpoint therefore returns a controlled configuration error until Sandbox settings are present.
+
+## Required Paddle Sandbox setup
+1. Create a Paddle account as a software/SaaS seller using accurate identity, business and payout information. Complete onboarding verification.
+2. Create a separate Sandbox account. Create recurring monthly products/prices for Creator, Studio and Enterprise. Save the three price IDs.
+3. Create a restricted Sandbox API key with transaction-write permissions needed by this integration and a client-side token. Create a notification destination and copy its endpoint secret.
+4. Add these secrets in Supabase Dashboard → Edge Functions → Secrets. Never put API keys or webhook secrets in GitHub or browser code:
+   - PADDLE_API_KEY
+   - PADDLE_CLIENT_TOKEN
+   - PADDLE_WEBHOOK_SECRET
+   - PADDLE_ENV=sandbox
+   - PADDLE_PRICE_CREATOR
+   - PADDLE_PRICE_STUDIO
+   - PADDLE_PRICE_ENTERPRISE
+   - MW_ALLOWED_ORIGINS (comma-separated exact website origins)
+5. Register the webhook URL above in Paddle Notifications. Subscribe to transaction.completed, transaction.payment_failed, transaction.past_due, subscription.created, subscription.updated, subscription.canceled, subscription.paused, subscription.resumed, subscription.past_due, subscription.trialing, adjustment.created and adjustment.updated.
+6. Test successful checkout, declined card, duplicate delivery, invalid signature, expired signature, subscription renewal/cancel/pause/resume, refund pending/approved/rejected, chargeback and chargeback reversal.
+7. Only after tests and Paddle approval, create Live products/prices and separate Live API, token and notification secrets. Never reuse Sandbox credentials in Live.
+
+## Initial usage-credit guardrails
+The server-side atomic quota reservation is deployed. It serializes each account's reservation using a PostgreSQL advisory lock and checks rolling 24-hour usage before a generation is accepted.
+- Free: 3 credits / 24 hours
+- Creator: 10 credits / 24 hours
+- Studio: 40 credits / 24 hours
+- Enterprise: 150 credits / 24 hours
+- Image generation: 1 credit
+- 5-second Kling video generation: 10 credits
+- ElevenLabs speech: 1 credit per up to 500 input characters
+
+These are launch guardrails for Sandbox and margin testing, not finalized commercial promises. Align plan prices, model-specific credit costs, provider spend caps, abuse detection and refunds before public subscriptions.
 
 ## Non-negotiable billing security
 - Never grant a plan because the browser says payment succeeded or redirects to a success URL.
-- Verify Paddle webhook signatures against the raw request body using the notification endpoint secret before parsing or processing.
-- Reject stale webhook timestamps; compare signatures in constant time.
-- Store event IDs and process idempotently. Duplicate events must not grant credits twice.
-- Resolve the MILKY WAY user from server-created checkout metadata; do not trust a user ID supplied directly by an arbitrary browser request.
-- Derive plan entitlement from verified subscription state, not a client-editable profile field.
+- Verify Paddle webhook signatures against the raw request body before parsing.
+- Reject stale webhook timestamps and compare signatures in constant time.
+- Store event IDs and process idempotently; duplicate events must not grant credits twice.
+- Resolve the MILKY WAY user from server-created checkout metadata or a previously verified Paddle customer mapping.
 - Keep payment-card details entirely inside Paddle Checkout; never store PAN/CVV.
-- Keep sandbox and live keys, price IDs, and webhooks strictly separated.
-- Never expose service-role keys, Paddle API keys, webhook secrets, or provider credentials in client bundles or Git history.
+- Keep Sandbox and Live keys, price IDs and webhooks strictly separated.
+- Never expose service-role keys, Paddle API keys or webhook secrets in client bundles or Git history.
 
 ## White-label policy
-The MILKY WAY product UI, workspace, editor shell, project names, navigation, and generated customer-facing assets should carry MILKY WAY branding. Open-source components may be incorporated only where their licenses permit; preserve required copyright and license notices in distribution and About/Legal. Do not claim third-party components were authored in-house. Payment processors may display their legal checkout, descriptor, receipts, and compliance information where required.
+The MILKY WAY interface, navigation, tools, projects and workspace use MILKY WAY branding. Open-source components may be included only where their licenses permit; preserve required copyright and license notices in distribution and About/Legal. Do not claim third-party components were authored in-house. Payment processors may display their legal checkout, descriptor, receipts and compliance information where required.
 
-## Release status
-- Billing database schema and RLS foundation: deployed and verified.
-- Paddle account, products, prices, API credentials, webhook destination: not yet supplied/created.
-- Checkout UI, server-side checkout creation, verified webhook handler, subscription entitlement enforcement, customer portal and live payout test: not yet deployed.
-- Real payments must remain disabled until all above tests pass.
+## Remaining release gates
+- Paddle seller approval, bank payout confirmation, products, secrets and live account: pending.
+- Sandbox end-to-end checkout and webhook lifecycle testing: pending.
+- Customer self-service billing portal, plan upgrade/downgrade flows and cancellation UI: pending.
+- Production credit pricing, budgets and provider spend caps: pending.
+- Independent security testing and legal/tax review: pending.
