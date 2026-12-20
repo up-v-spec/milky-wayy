@@ -3,7 +3,7 @@
 ## AI generation gateway
 Supabase Edge Function: `creative-generate` (JWT verification enabled).
 - Image: fal.ai queue API, model `fal-ai/flux-pro/v1.1`.
-- Video: fal.ai queue API, model `fal-ai/kling-video/v2.1/standard/text-to-video`.
+- Video: fal.ai queue API, model `fal-ai/kling-video/v3/standard/text-to-video`.
 - Voice: ElevenLabs Text-to-Speech, model `eleven_multilingual_v2`.
 - Auth is verified against Supabase Auth; project ownership is checked before work is accepted.
 - Provider credentials are read only from Supabase Edge Function secrets. Never place them in the static site, GitHub repository, or client-side environment.
@@ -17,7 +17,7 @@ Configure these in Supabase Dashboard → Edge Functions → Secrets:
 - `ELEVENLABS_DEFAULT_VOICE_ID` — an ElevenLabs voice ID.
 - `MW_ALLOWED_ORIGINS` — comma-separated exact origins, e.g. `https://up-v-spec.github.io,https://milkyway-creative-universe.lovable.app` (set only the domains actually used).
 
-The Edge Function is deployed, but live generation is not considered enabled until the provider secrets are configured and a real job is successfully tested. Provider usage may incur charges; the daily guard is not a substitute for provider-side spend limits.
+The Edge Function is deployed, but live generation is not considered enabled until the provider secrets are configured and a real job is successfully tested. Provider usage may incur charges. Current published rates: FLUX 1.1 Pro is billed per megapixel; Kling v3 Standard lists $0.084 per generated second with native audio off (the configured default); ElevenLabs is billed by character/plan. The daily guard is not a substitute for provider-side spend limits. Review the provider pricing pages and configure hard spend limits before enabling public access.
 
 ## Data access controls
 - `mw_projects` and `mw_assets`: authenticated owner-only CRUD policies.
