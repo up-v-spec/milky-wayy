@@ -1,4 +1,4 @@
-const CACHE = 'milky-way-shell-v2';
+const CACHE = 'milky-way-shell-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/milky-way-mark.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
