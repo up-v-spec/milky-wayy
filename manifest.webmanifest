@@ -1,15 +1,15 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "MILKY WAY — Creative Universe",
   "short_name": "MILKY WAY",
   "description": "One creative universe for images, video, audio and web design.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#090909",
+  "background_color": "#050807",
+  "theme_color": "#050807",
   "orientation": "portrait-primary",
   "icons": [
-    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "./assets/milky-way-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
