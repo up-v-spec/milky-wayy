@@ -97,7 +97,7 @@ async function uploadAsset(){
 async function loadAssets(){
  const list=document.getElementById('assetList');if(!list||!currentUser)return;
  list.innerHTML='<div class="empty">Loading files…</div>';
- const {data,error}=await db.from('mw_assets').select('id,project_id,object_path,asset_type,mime_type,size_bytes,metadata,created_at').order('created_at',{ascending:false});
+ const {data,error}=await db.from('mw_assets').select('id,project_id,bucket_id,object_path,asset_type,mime_type,size_bytes,metadata,created_at').order('created_at',{ascending:false});
  if(error){list.innerHTML='<div class="empty">Could not load files: '+escapeHtml(error.message)+'</div>';return}
  if(!data.length){list.innerHTML='<div class="empty">No files uploaded yet.</div>';return}
  const cards=await Promise.all(data.map(async a=>{
