@@ -104,7 +104,7 @@ async function loadAssets(){
   const {data:signed,error:signError}=await db.storage.from(a.bucket_id||'milky-way-assets').createSignedUrl(a.object_path,300);
   const url=signError?'':signed.signedUrl;const name=a.metadata?.original_name||a.object_path.split('/').pop();
   const visual=a.asset_type==='image'&&url?'<img loading="lazy" src="'+url+'" alt="'+escapeHtml(name)+'">':'<div class="file-icon">'+({video:'▶',audio:'♫',document:'▤'}[a.asset_type]||'▧')+'</div>';
-  return '<article class="asset">'+visual+'<div class="asset-name">'+escapeHtml(name)+'</div><div class="asset-meta">'+escapeHtml(a.asset_type)+' · '+formatBytes(Number(a.size_bytes||0))+'</div><div class="asset-actions">'+(url?'<button class="btn small" onclick="openAsset(\''+a.id+'\')">Open</button>':'')+'<button class="btn secondary small" onclick="deleteAsset(\''+a.id+'\')">Delete</button></div></article>';
+  return '<article class="asset">'+visual+'<div class="asset-name">'+escapeHtml(name)+'</div><div class="asset-meta">'+escapeHtml(a.asset_type)+' · '+formatBytes(Number(a.size_bytes||0))+'</div><div class="asset-actions">'+(url?'<a class="btn small" href="'+url+'" target="_blank" rel="noopener">Open</a>':'')+'<button class="btn secondary small" onclick="deleteAsset(\''+a.id+'\')">Delete</button></div></article>';
  }));
  list.innerHTML=cards.join('');
 }
