@@ -7,7 +7,7 @@ Supabase Edge Function: `creative-generate` (JWT verification enabled).
 - Voice: ElevenLabs Text-to-Speech, model `eleven_multilingual_v2`.
 - Auth is verified against Supabase Auth; project ownership is checked before work is accepted.
 - Provider credentials are read only from Supabase Edge Function secrets. Never place them in the static site, GitHub repository, or client-side environment.
-- Generation jobs are written server-side. The browser can read only its own job records. A free-tier guard limits requests to three jobs per user per rolling 24-hour window.
+- Generation jobs are written server-side. The browser can read only its own job records. An atomic server-side credit reservation applies plan-specific limits over a rolling 24-hour window: Free 3, Creator 10, Studio 40, Enterprise 150. Images cost 1 credit, each configured 5-second video costs 10 credits, and speech costs 1 credit per 500 input characters. These are provisional guardrails pending cost modelling.
 - Generated audio and completed Fal image/video outputs are saved to the private `milky-way-assets` bucket and linked to `mw_assets`.
 
 ### Required server secrets
@@ -22,9 +22,15 @@ The Edge Function is deployed, but live generation is not considered enabled unt
 ## Data access controls
 - `mw_projects` and `mw_assets`: authenticated owner-only CRUD policies.
 - `mw_jobs`: owner-only SELECT; browser INSERT/UPDATE/DELETE privileges revoked. The server function creates and updates jobs using its server-only secret.
-- `mw_usage_events`: owner-only SELECT; client writes revoked.
+- `mw_usage_events`: owner-only SELECT; client writes revoked. Quota reservation and finalization functions are SECURITY DEFINER with fixed search_path and EXECUTE granted only to service_role.
 - `milky-way-assets`: private bucket; object paths must begin with the authenticated user's UUID.
 - No service-role or provider secret is present in browser code.
+
+## Billing endpoints
+- `paddle-checkout`: JWT required; maps authenticated plan selections to server-side price IDs and creates Paddle draft transactions.
+- `paddle-webhook`: public endpoint with raw-body HMAC-SHA256 signature validation, timestamp tolerance, constant-time signature comparison, event idempotency, subscription mirroring and adjustment/refund state recording.
+- Billing schema: `mw_billing_customers`, `mw_billing_subscriptions`, `mw_billing_orders`, `mw_billing_webhook_events`, `mw_billing_adjustments`.
+- Payment is not active until Paddle Sandbox API key, client token, notification secret and all plan price IDs are added as Edge Function secrets and end-to-end tests pass.
 
 ## Open-source editor candidates (license review required before vendoring)
 - Video timeline: [Vikado](https://github.com/koneb71/vikado), MIT; multi-track timeline, effects, keyframes and MP4 export. It is a separate local-first app and has not yet been vendored or connected to MILKY WAY project storage.
