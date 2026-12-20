@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><meta name="description" content="MILKY WAY — one creative universe for images, video, audio and web design.">
+<meta name="theme-color" content="#090909"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="MILKY WAY — one creative universe for images, video, audio and web design.">
 <title>MILKY WAY — Creative Universe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ const SUPABASE_URL='https://ztmjdtysyiplehjsjrev.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_JL31IVFjoNoAurUGZodQVA_0Zx4EsLF';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null, editor=null, editingProjectId=null;
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent=new Date().getFullYear();\nif('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 function setMessage(id,text){document.getElementById(id).textContent=text||''}
 function credentials(){return {email:document.getElementById('email').value.trim(),password:document.getElementById('password').value}}
 async function signUp(){const c=credentials();if(!c.email||c.password.length<8){setMessage('authMessage','Enter a valid email and a password of at least 8 characters.');return}setMessage('authMessage','Creating your account…');const {data,error}=await db.auth.signUp(c);if(error){setMessage('authMessage',error.message);return}setMessage('authMessage',data.session?'Account created.':'Check your email to confirm your account, then sign in.')}
