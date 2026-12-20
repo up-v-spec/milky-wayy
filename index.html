@@ -22,7 +22,6 @@ footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;colo
 .status{display:inline-flex;align-items:center;gap:6px;color:#aaa;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#777}.dot.ok{background:#53c98a}
 @media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr 1fr}.hero{padding:38px 0 60px}.banner{display:block}.banner .btn{margin-top:18px}.project-list{grid-template-columns:1fr}.workspace-top{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:7px}.formrow{display:block}.formrow .btn{width:100%}.hero h1{font-size:46px}}
-<style>
 :root{--bg:#050807;--panel:#0b1411;--panel2:#102019;--line:#1d3c31;--orange:#18d6a0;--muted:#9eb8ad;--white:#f3fff9}
 body{background:radial-gradient(ellipse at 50% -20%,#0b392b 0,transparent 42%),#050807}
 header{background:#050807df;border-color:#18362c}
@@ -51,18 +50,17 @@ footer{border-color:#18362c}
 @media(max-width:600px){.hero{min-height:560px}.hero-orbit{width:78vw;height:78vw}.hero h1{font-size:clamp(40px,11vw,60px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
-</style>
 </head>
 <body>
-<header><a class="brand" href="#"><img src="./assets/milky-way-mark.svg" alt="" style="width:39px;height:32px;object-fit:contain;vertical-align:middle;margin-inline-end:9px">MILKY<span> WAY</span></a><nav><a href="#studio">Studio</a><a href="#workspace">My projects</a><a href="#about">About</a></nav><a class="btn small" href="#workspace">Open workspace</a></header>
+<header><select id="languageSelect" aria-label="Language" class="field" style="width:auto;max-width:130px;margin:0;padding:7px;background:#08110d"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="fa">فارسی</option></select><a class="brand" href="#"><img src="./assets/milky-way-mark.svg" alt="" style="width:39px;height:32px;object-fit:contain;vertical-align:middle;margin-inline-end:9px">MILKY<span> WAY</span></a><nav><a href="#studio">Studio</a><a href="#workspace">My projects</a><a href="#about">About</a></nav><a class="btn small" href="#workspace">Open workspace</a></header>
 <main>
 <section class="hero"><div class="eyebrow">ONE CREATIVE UNIVERSE · 01</div><div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><img src="./assets/milky-way-mark.svg" alt=""></div><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i></div><h1>Your universe.<br><span>Your creative gravity.</span></h1><p>A new space to imagine, design, compose and publish — connected through one private creative workspace.</p><div class="actions"><a class="btn" href="#studio">Explore the studio</a><a class="btn secondary" href="#workspace">My workspace</a></div></section>
 <section id="studio"><div class="section-head"><div><div class="eyebrow">THE CREATIVE TOOLKIT</div><h2>Everything starts here.</h2></div><p>One workspace. Many possibilities.</p></div>
 <div class="grid">
-<article class="tool"><div class="glyph">✦</div><h3>Image generation</h3><p>Create original visual concepts from text prompts.</p><span class="tag">AI engine connection pending</span></article>
+<article class="tool"><div class="glyph">✦</div><h3>Image generation</h3><p>Create high-resolution visual concepts with a professional AI model.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('image')">Open image studio</button></article>
 <article class="tool"><div class="glyph">◉</div><h3>Image editing</h3><p>Adjust brightness, contrast and saturation, then export or save to your private library.</p><button class="btn small" style="margin-top:13px" onclick="openImageEditor()">Launch image editor</button></article>
-<article class="tool"><div class="glyph">▶</div><h3>Video studio</h3><p>Plan, assemble and export video projects.</p><span class="tag">Render engine connection pending</span></article>
-<article class="tool"><div class="glyph">♫</div><h3>Audio studio</h3><p>Explore voice, sound and audio production.</p><span class="tag">Provider connection pending</span></article>
+<article class="tool"><div class="glyph">▶</div><h3>Video generation</h3><p>Generate cinematic clips from text prompts.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('video')">Open video studio</button></article>
+<article class="tool"><div class="glyph">♫</div><h3>Audio studio</h3><p>Generate natural multilingual voiceovers.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('audio')">Open audio studio</button></article>
 <article class="tool"><div class="glyph">⌘</div><h3>Landing page builder</h3><p>Design a responsive page with a visual drag-and-drop editor.</p><button class="btn small" style="margin-top:13px" onclick="openBuilder()">Launch page builder</button></article>
 <article class="tool"><div class="glyph">▧</div><h3>Portfolio builder</h3><p>Create a portfolio with editable projects, profile and contact sections.</p><button class="btn small" style="margin-top:13px" onclick="openPortfolioBuilder()">Create portfolio</button></article>
 </div></section>
@@ -78,7 +76,7 @@ footer{border-color:#18362c}
 </main><footer>© <span id="year"></span> MILKY WAY. A universe of creativity.</footer>
 <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Image editor"><div class="modal-card"><div class="modal-head"><strong>◉ MILKY WAY · Image editor</strong><button class="close" onclick="closeImageEditor()">Close</button></div><div class="modal-body" style="background:#101010;color:white;padding:16px;overflow:auto"><div class="formrow"><input id="editImageFile" class="field" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button class="btn" onclick="loadEditImage()">Load image</button><button class="btn secondary" onclick="resetImageFilters()">Reset</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0"><label>Brightness <input id="imgBright" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label><label>Contrast <input id="imgContrast" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label><label>Saturation <input id="imgSaturate" type="range" min="0" max="200" value="100" oninput="applyImageFilters()" style="width:100%"></label></div><div style="min-height:220px;display:grid;place-items:center;background:#080808;border:1px solid #333;border-radius:10px;padding:10px"><canvas id="imageCanvas" style="max-width:100%;max-height:52vh"></canvas><div id="imageEditorHint" class="empty">Choose an image to begin editing.</div></div><div class="formrow" style="margin-top:14px"><button class="btn" onclick="downloadEditedImage()">Download PNG</button><button class="btn secondary" onclick="saveEditedImage()">Save to my assets</button></div><div id="imageEditorMessage" class="message" aria-live="polite"></div></div></div></div>
 <div class="modal" id="builderModal" role="dialog" aria-modal="true" aria-label="Landing page editor"><div class="modal-card"><div class="modal-head"><strong>✦ MILKY WAY · Landing page builder</strong><div style="display:flex;gap:8px"><button class="btn small" onclick="saveBuilder()">Save project</button><button class="btn secondary small" onclick="exportBuilder()">Export HTML</button><button class="close" onclick="closeBuilder()">Close</button></div></div><div class="modal-body"><div id="gjs-blocks"></div><div id="gjs"></div></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="modal" id="generationModal" role="dialog" aria-modal="true" aria-label="AI generation studio"><div class="modal-card" style="max-width:760px;height:auto;max-height:92dvh"><div class="modal-head"><strong id="generationTitle">MILKY WAY · AI Studio</strong><button class="close" onclick="closeGeneration()">Close</button></div><div style="padding:20px;overflow:auto"><label for="generationPrompt" class="sub">Describe what you want to create</label><textarea id="generationPrompt" class="field" rows="5" maxlength="1800" placeholder="Describe your image, video scene or voiceover text…"></textarea><div id="generationVoiceRow" hidden><label class="sub" for="generationVoice">ElevenLabs voice ID (optional)</label><input id="generationVoice" class="field" maxlength="64" placeholder="Use configured default voice"></div><label class="sub" for="generationProject">Save to project (optional)</label><select id="generationProject" class="field"><option value="">No project</option></select><div class="formrow"><button id="generationSubmit" class="btn" onclick="submitGeneration()">Generate</button><button class="btn secondary" onclick="closeGeneration()">Cancel</button></div><div id="generationMessage" class="message" aria-live="polite"></div><div id="generationResult" class="sub"></div></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/grapesjs@0.22.13/dist/grapes.min.js"></script>
 <script>
 const SUPABASE_URL='https://ztmjdtysyiplehjsjrev.supabase.co';
@@ -197,5 +195,81 @@ function exportBuilder(){if(!editor){alert('Open the page builder first.');retur
 async function saveBuilder(){if(!currentUser){alert('Sign in to save your page.');return}if(!editor)return;const content={grapesProject:editor.getProjectData(),html:editor.getHtml(),css:editor.getCss()};if(editingProjectId){const {error}=await db.from('mw_projects').update({content,updated_at:new Date().toISOString()}).eq('id',editingProjectId);if(error){alert('Save failed: '+error.message);return}}else{const name=prompt('Name this landing page:','My landing page');if(!name)return;const {data,error}=await db.from('mw_projects').insert({user_id:currentUser.id,name,project_type:currentProjectType,content}).select('id').single();if(error){alert('Save failed: '+error.message);return}editingProjectId=data.id}alert('Project saved to your MILKY WAY workspace.');loadProjects()}
 db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI()});
 db.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateAuthUI()});
+
+const MW_FUNCTION_URL=SUPABASE_URL+'/functions/v1/creative-generate';
+let generationKind='image', generationPoll=null;
+function openGeneration(kind){
+ if(!currentUser){setMessage('authMessage','Sign in before using AI generation.');document.getElementById('workspace').scrollIntoView({behavior:'smooth'});return}
+ generationKind=kind;
+ const names={image:'Image generation · FLUX Pro',video:'Video generation · Kling',audio:'Voice generation · ElevenLabs'};
+ document.getElementById('generationTitle').textContent='MILKY WAY · '+names[kind];
+ document.getElementById('generationPrompt').placeholder=kind==='audio'?'Paste the script to turn into speech…':kind==='video'?'Describe the cinematic shot, movement and mood…':'Describe subject, composition, lighting and style…';
+ document.getElementById('generationVoiceRow').hidden=kind!=='audio';
+ document.getElementById('generationMessage').textContent='';
+ document.getElementById('generationResult').textContent='';
+ const sel=document.getElementById('generationProject');sel.innerHTML='<option value="">No project</option>';
+ db.from('mw_projects').select('id,name').order('name').then(({data})=>{if(data)sel.innerHTML='<option value="">No project</option>'+data.map(p=>'<option value="'+p.id+'">'+escapeHtml(p.name)+'</option>').join('')});
+ document.getElementById('generationModal').classList.add('open');
+}
+function closeGeneration(){document.getElementById('generationModal').classList.remove('open');if(generationPoll){clearInterval(generationPoll);generationPoll=null}}
+async function submitGeneration(){
+ const prompt=document.getElementById('generationPrompt').value.trim(),btn=document.getElementById('generationSubmit');
+ if(!currentUser){setMessage('generationMessage','Sign in first.');return}
+ if(prompt.length<3){setMessage('generationMessage','Enter a more detailed prompt.');return}
+ btn.disabled=true;setMessage('generationMessage','Securely submitting your generation job…');
+ try{
+  const {data,error}=await db.functions.invoke('creative-generate',{body:{kind:generationKind,prompt,project_id:document.getElementById('generationProject').value||null,voice_id:document.getElementById('generationVoice').value.trim()||undefined}});
+  if(error)throw new Error(error.message||'Generation request failed');
+  if(data?.error)throw new Error(data.error);
+  if(generationKind==='audio'&&data.asset_id){setMessage('generationMessage','Voice generated and saved to your private asset library.');await loadAssets();return}
+  if(!data?.job_id)throw new Error('The provider did not return a job identifier.');
+  setMessage('generationMessage','Job '+data.job_id+' accepted. Waiting for the provider…');
+  const status=async()=>{const {data:d,error:e}=await db.functions.invoke('creative-generate',{body:{action:'status',job_id:data.job_id}});if(e||!d)return;if(d.status==='succeeded'){setMessage('generationMessage','Generation complete. Saved to your private asset library.');document.getElementById('generationResult').textContent='Asset ID: '+(d.asset_id||'saved');if(generationPoll){clearInterval(generationPoll);generationPoll=null}await loadAssets()}else if(d.status==='failed'){setMessage('generationMessage','The provider reported a failure. Check model availability and provider account.');if(generationPoll){clearInterval(generationPoll);generationPoll=null}}};
+  if(generationPoll)clearInterval(generationPoll);generationPoll=setInterval(status,8000);await status();
+ }catch(e){setMessage('generationMessage',e.message||'Generation unavailable. Verify provider secrets and account quota.')}
+ finally{btn.disabled=false}
+}
+
+
+const MW_LANGS={
+en:['Your universe.','Everything starts here.','My projects','Your private space','Private file library','Sign in','Create account','Image generation','Audio studio','Video generation','Portfolio builder','Landing page builder','Create project','Upload file','Open workspace'],
+ar:['عالمك الإبداعي.','كل شيء يبدأ هنا.','مشاريعي','مساحتك الخاصة','مكتبة الملفات الخاصة','تسجيل الدخول','إنشاء حساب','توليد الصور','استوديو الصوت','توليد الفيديو','منشئ معرض الأعمال','منشئ صفحات الهبوط','إنشاء مشروع','رفع ملف','افتح مساحة العمل'],
+fr:['Votre univers.','Tout commence ici.','Mes projets','Votre espace privé','Bibliothèque privée','Connexion','Créer un compte','Génération d’images','Studio audio','Génération vidéo','Portfolio','Créateur de pages','Créer un projet','Importer un fichier','Ouvrir l’espace'],
+es:['Tu universo.','Todo empieza aquí.','Mis proyectos','Tu espacio privado','Biblioteca privada','Iniciar sesión','Crear cuenta','Generación de imágenes','Estudio de audio','Generación de vídeo','Portafolio','Creador de páginas','Crear proyecto','Subir archivo','Abrir espacio'],
+de:['Dein Universum.','Alles beginnt hier.','Meine Projekte','Dein privater Bereich','Private Dateibibliothek','Anmelden','Konto erstellen','Bildgenerierung','Audio Studio','Videogenerierung','Portfolio','Landingpage-Builder','Projekt erstellen','Datei hochladen','Arbeitsbereich öffnen'],
+it:['Il tuo universo.','Tutto inizia qui.','I miei progetti','Il tuo spazio privato','Libreria privata','Accedi','Crea account','Generazione immagini','Studio audio','Generazione video','Portfolio','Creatore landing page','Crea progetto','Carica file','Apri spazio'],
+pt:['Seu universo.','Tudo começa aqui.','Meus projetos','Seu espaço privado','Biblioteca privada','Entrar','Criar conta','Geração de imagens','Estúdio de áudio','Geração de vídeo','Portfólio','Criador de páginas','Criar projeto','Enviar arquivo','Abrir espaço'],
+ru:['Твоя вселенная.','Всё начинается здесь.','Мои проекты','Твоё личное пространство','Личная библиотека','Войти','Создать аккаунт','Генерация изображений','Аудиостудия','Генерация видео','Портфолио','Конструктор страниц','Создать проект','Загрузить файл','Открыть пространство'],
+zh:['你的创意宇宙。','一切由此开始。','我的项目','你的私人空间','私人素材库','登录','创建账户','图像生成','音频工作室','视频生成','作品集','落地页构建器','创建项目','上传文件','打开工作区'],
+ja:['あなたの創造の宇宙。','すべてはここから。','マイプロジェクト','プライベート空間','プライベートライブラリ','ログイン','アカウント作成','画像生成','オーディオスタジオ','動画生成','ポートフォリオ','ランディングページ','プロジェクト作成','ファイルをアップロード','ワークスペースを開く'],
+ko:['당신의 창작 우주.','모든 것은 여기서 시작됩니다.','내 프로젝트','개인 작업 공간','비공개 파일 라이브러리','로그인','계정 만들기','이미지 생성','오디오 스튜디오','동영상 생성','포트폴리오','랜딩 페이지 빌더','프로젝트 만들기','파일 업로드','작업 공간 열기'],
+tr:['Senin evrenin.','Her şey burada başlar.','Projelerim','Özel alanın','Özel dosya kitaplığı','Giriş yap','Hesap oluştur','Görsel üretimi','Ses stüdyosu','Video üretimi','Portföy oluşturucu','Açılış sayfası oluşturucu','Proje oluştur','Dosya yükle','Çalışma alanını aç'],
+hi:['आपका रचनात्मक ब्रह्मांड।','सब कुछ यहीं से शुरू होता है।','मेरे प्रोजेक्ट','आपका निजी स्थान','निजी फ़ाइल लाइब्रेरी','साइन इन','खाता बनाएँ','छवि निर्माण','ऑडियो स्टूडियो','वीडियो निर्माण','पोर्टफोलियो','लैंडिंग पेज बिल्डर','प्रोजेक्ट बनाएँ','फ़ाइल अपलोड करें','वर्कस्पेस खोलें'],
+id:['Semesta kreatifmu.','Semuanya dimulai di sini.','Proyek saya','Ruang pribadimu','Pustaka file pribadi','Masuk','Buat akun','Pembuatan gambar','Studio audio','Pembuatan video','Portofolio','Pembuat halaman arahan','Buat proyek','Unggah file','Buka ruang kerja'],
+bn:['আপনার সৃজনশীল মহাবিশ্ব।','সবকিছু এখান থেকেই শুরু।','আমার প্রকল্প','আপনার ব্যক্তিগত স্থান','ব্যক্তিগত ফাইল লাইব্রেরি','সাইন ইন','অ্যাকাউন্ট তৈরি','ছবি তৈরি','অডিও স্টুডিও','ভিডিও তৈরি','পোর্টফোলিও','ল্যান্ডিং পেজ নির্মাতা','প্রকল্প তৈরি','ফাইল আপলোড','ওয়ার্কস্পেস খুলুন'],
+ur:['آپ کی تخلیقی کائنات۔','ہر چیز یہیں سے شروع ہوتی ہے۔','میرے منصوبے','آپ کی نجی جگہ','نجی فائل لائبریری','سائن اِن','اکاؤنٹ بنائیں','تصویر بنائیں','آڈیو اسٹوڈیو','ویڈیو بنائیں','پورٹ فولیو','لینڈنگ پیج بلڈر','منصوبہ بنائیں','فائل اپ لوڈ کریں','ورک اسپیس کھولیں'],
+nl:['Jouw universum.','Alles begint hier.','Mijn projecten','Jouw privéruimte','Privébestandenbibliotheek','Inloggen','Account maken','Afbeeldingen genereren','Audiostudio','Video genereren','Portfolio','Landingspagina bouwer','Project maken','Bestand uploaden','Werkruimte openen'],
+pl:['Twoje uniwersum.','Wszystko zaczyna się tutaj.','Moje projekty','Twoja prywatna przestrzeń','Prywatna biblioteka plików','Zaloguj się','Utwórz konto','Generowanie obrazów','Studio audio','Generowanie wideo','Portfolio','Kreator stron docelowych','Utwórz projekt','Prześlij plik','Otwórz przestrzeń'],
+vi:['Vũ trụ sáng tạo của bạn.','Mọi thứ bắt đầu từ đây.','Dự án của tôi','Không gian riêng tư','Thư viện tệp riêng','Đăng nhập','Tạo tài khoản','Tạo hình ảnh','Phòng thu âm thanh','Tạo video','Hồ sơ năng lực','Trình tạo trang đích','Tạo dự án','Tải tệp lên','Mở không gian'],
+fa:['جهان خلاقانه شما.','همه‌چیز از اینجا شروع می‌شود.','پروژه‌های من','فضای خصوصی شما','کتابخانه فایل خصوصی','ورود','ایجاد حساب','تولید تصویر','استودیوی صدا','تولید ویدیو','نمونه‌کار','سازنده صفحه فرود','ایجاد پروژه','بارگذاری فایل','باز کردن فضای کار']
+};
+function setLanguage(lang){
+ const a=MW_LANGS[lang]||MW_LANGS.en,rtl=['ar','ur','fa'].includes(lang);
+ document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';
+ const nav=document.querySelectorAll('nav a');if(nav.length>=3){nav[0].textContent=a[1];nav[1].textContent=a[2];}
+ const hero=document.querySelector('.hero h1');if(hero)hero.firstChild.textContent=a[0]+' ';
+ const studio=document.querySelector('#studio .section-head h2');if(studio)studio.textContent=a[1];
+ const workspace=document.querySelector('#workspace .workspace-top h2');if(workspace)workspace.textContent=a[2];
+ const assets=document.querySelector('.asset-zone .section-head h2');if(assets)assets.textContent=a[4];
+ const auth=document.querySelector('#authPanel .formrow');if(auth){auth.children[0].textContent=a[5];auth.children[1].textContent=a[6];}
+ const titles=document.querySelectorAll('.tool h3');const mapped=[7,7,9,8,11,10];titles.forEach((el,i)=>{if(mapped[i]!==undefined)el.textContent=a[mapped[i]]});
+ const create=document.querySelector('#projectPanel .formrow button');if(create)create.textContent='＋ '+a[12];
+ const upload=document.querySelector('.upload-row button');if(upload)upload.textContent=a[13];
+ const open=document.querySelector('header .btn');if(open)open.textContent=a[14];
+ try{localStorage.setItem('mw-language',lang)}catch(_){}
+}
+document.getElementById('languageSelect')?.addEventListener('change',e=>setLanguage(e.target.value));
+try{const savedLang=localStorage.getItem('mw-language')||'en';document.getElementById('languageSelect').value=savedLang;setLanguage(savedLang)}catch(_){setLanguage('en')}
+
 </script>
 </body></html>
