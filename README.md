@@ -8,8 +8,8 @@ A mobile-first creative workspace for image, video, audio and web creation, with
 - Private media library for uploading, previewing, opening and deleting user-owned assets.
 - Browser image editor with brightness, contrast and saturation adjustments, PNG export, and save-to-library support.
 - Image layer stack with opacity, layer ordering and a mask-painting brush. Advanced transform and professional retouching tools are not yet complete.
-- Audio Studio with local microphone capture, multi-track playback, per-track gain, master volume and WebM recording/export, subject to browser Web Audio and MediaRecorder support.
-- Video Studio with local clip import, clip-list organization, reorder/remove controls, trim/export and selectable color effects. The clip list is not a rendered nonlinear multi-track timeline.
+- Audio Studio with local microphone capture, microphone stream cleanup, multi-track playback, persistent per-track gain settings, master volume and WebM recording/export, subject to browser Web Audio and MediaRecorder support.
+- Video Studio with local clip import, ordered clip queue, reorder/remove controls, trim/export and selectable color effects. Export currently processes the first clip only; the queue is not a rendered nonlinear multi-track timeline and transition controls do not perform compositing.
 - Creator, product and agency starter templates in the visual website builder.
 - GrapesJS landing-page and portfolio builder with reusable blocks, project save/reopen and standalone HTML export.
 - AI generation routed through the authenticated Supabase Edge Function `creative-generate`: FLUX image, Kling video and ElevenLabs speech. Actual generation requires configured provider secrets, provider account availability and quota.
@@ -62,3 +62,12 @@ The workflow also checks the neon emerald palette, responsive overflow protectio
 - Black, white and neon emerald visual identity.
 - Responsive layout and reduced-motion support.
 - Android/Chrome manual QA matrix is tracked in `QA_MATRIX.md`; physical-device checks are still required.
+
+
+## Latest maintenance pass (2026-12-21)
+
+- Fixed audio track gain so each track's selected gain is retained when playback starts and can be adjusted during playback.
+- Fixed microphone recording shutdown so the microphone tracks are released after the recording is finalized, including an empty-recording message.
+- Intensified neon emerald button and orbit glow while preserving reduced-motion handling.
+- Updated UI copy and QA documentation to avoid claiming that the video clip queue renders transitions or composites multiple clips. It currently exports the first clip only.
+- Added GitHub Actions regression checks for persistent audio gain, microphone stream cleanup and honest video feature labeling.
