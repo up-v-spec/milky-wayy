@@ -8,9 +8,9 @@ GitHub Pages is enabled and the deployment workflow completed successfully for t
 - Published site: https://up-v-spec.github.io/milky-wayy/
 - Workflow: https://github.com/up-v-spec/milky-wayy/actions
 - The workflow runs JavaScript syntax validation, static security smoke checks, builds the Pages artifact, and deploys it.
-- The latest observed deployment run completed with a successful build and deploy job. Re-check Actions after every later commit before assuming that commit is live.
+- A later creative-studio update exposed a JavaScript syntax failure in the deployment validation. The modal placement was corrected and the workflow now also checks modal placement, duplicate HTML IDs, and service-worker cache version. Always confirm the newest Actions run is green before treating its commit as live.
 
-If the site does not refresh on Android, open Chrome's menu and reload the page. The service worker shell cache was bumped to v4; if an older tab remains open, close it and reopen the site.
+If the site does not refresh on Android, open Chrome's menu and reload the page. The service worker shell cache was bumped to v5; if an older tab remains open, close it and reopen the site.
 
 ## Android installation
 After the site is published over HTTPS:
