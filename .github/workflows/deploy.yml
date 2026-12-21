@@ -65,6 +65,11 @@ jobs:
               "brand mark is orange": "#FF6A00" in Path("assets/milky-way-mark.svg").read_text(encoding="utf-8"),
               "PWA theme is black": '"theme_color": "#090909"' in Path("manifest.webmanifest").read_text(encoding="utf-8"),
               "file signature validation": "validateUploadSignature(file)" in html,
+              "branded local video studio": "function openVideoStudio()" in html and "@ffmpeg/ffmpeg@0.12.15" in html,
+              "audio waveform studio": "function openAudioStudio()" in html and "wavesurfer.js@7.8.6" in html,
+              "visual website builder": "grapesjs@0.22.13" in html,
+              "open-source license notices": Path("OPEN_SOURCE_NOTICES.md").exists(),
+              "no external editor links in main tool cards": "freecut-sandy.vercel.app" not in html and "editx-sdk.vercel.app" not in html,
               "no escaped source line break": r"\nfunction openPortfolioBuilder" not in html,
           }
           for name, ok in checks.items():
