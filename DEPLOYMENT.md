@@ -3,15 +3,14 @@
 ## GitHub Pages
 The repository contains a GitHub Actions workflow at `.github/workflows/deploy.yml`.
 
-The first deployment currently stops at `actions/configure-pages` because the connected GitHub App cannot enable Pages for the repository (GitHub returns `Resource not accessible by integration`). This is a repository-level setting, not a build-code failure.
+GitHub Pages is enabled and the deployment workflow completed successfully for the latest verified release commit `987d5ab27cca7824b36e2d5fecf27a46170956b5`.
 
-One owner action is required:
-1. Open https://github.com/up-v-spec/milky-wayy/settings/pages
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. Save if GitHub presents a Save button.
-4. Open https://github.com/up-v-spec/milky-wayy/actions and re-run the failed deployment, or push a new commit.
+- Published site: https://up-v-spec.github.io/milky-wayy/
+- Workflow: https://github.com/up-v-spec/milky-wayy/actions
+- The workflow runs JavaScript syntax validation, static security smoke checks, builds the Pages artifact, and deploys it.
+- The latest observed deployment run completed with a successful build and deploy job. Re-check Actions after every later commit before assuming that commit is live.
 
-Once Pages is enabled, the workflow builds the static site artifact and deploys it. The Pages URL will appear in Settings → Pages and in the workflow deployment environment.
+If the site does not refresh on Android, open Chrome's menu and reload the page. The service worker shell cache was bumped to v4; if an older tab remains open, close it and reopen the site.
 
 ## Android installation
 After the site is published over HTTPS:
