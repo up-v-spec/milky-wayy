@@ -1,29 +1,37 @@
 # MILKY WAY QA matrix
 
-## Automated
-- `deploy.yml`: inline JavaScript syntax and static safety checks.
-- `performance-smoke.yml`: 10 VUs / 30 seconds against the public GitHub Pages homepage; thresholds p95 under 2 seconds and failed requests below 1%.
+## Automated checks
+
+- `.github/workflows/deploy.yml`: inline JavaScript syntax validation, static security checks, duplicate-ID check and feature-hook smoke checks.
+- `.github/workflows/performance-smoke.yml`: k6 homepage smoke test at 10 virtual users for 30 seconds; p95 target under 2 seconds and failed-request rate under 1%. This is not a backend capacity test.
+- Latest previously confirmed run for commit `35ab2306de8171fee7d366d3ff902d0f086ffda3`: deployment, static security analysis and performance smoke test all completed successfully. Reconfirm Actions after subsequent commits.
 
 ## Manual Android Chrome matrix
+
 | Area | Check | Expected |
 |---|---|---|
-| Layout | 360px / 412px viewport | No horizontal page overflow or overlapping modal controls |
-| Auth | Existing confirmed user | Valid credentials create a session and reveal workspace |
-| Auth | Invalid password | Clear invalid-credentials message |
-| Auth | New signup | Confirmation message; do not repeatedly request emails |
-| Auth | Password reset | Email sent and redirect returns to app |
-| Image | Base image + added layer | Layer list, opacity, reorder, mask painting and PNG export |
-| Audio | Two or more audio files | Tracks load, play together, individual gain controls work |
-| Audio | Record mix | WebM download is produced on browsers supporting MediaRecorder |
-| Video | Single MP4/WebM | Preview, trim and MP4 export work within device memory limits |
-| Web | Landing page / portfolio | Blocks can be edited, saved and exported |
-| Storage | Upload and delete | Only signed-in owner can access own assets |
+| Layout | 360px and 412px viewports | No horizontal overflow; modal controls remain reachable |
+| Auth | Confirmed test account | Valid credentials create a session and reveal workspace |
+| Auth | Invalid credentials | Clear error without exposing sensitive details |
+| Auth | New signup | Confirmation email and clear rate-limit feedback |
+| Auth | Password recovery | Reset email and valid return URL |
+| Image | Base image and added layers | Layer selection, opacity, reorder, remove and mask brush behave correctly |
+| Image | Export and save | PNG downloads; signed-in user can save to private assets |
+| Audio | Two or more source files | Tracks load and play together with per-track gain and master volume |
+| Audio | Microphone recording | Permission prompt, capture, stop and local WebM export work where MediaRecorder is supported |
+| Audio | Recording mix | Combined mix exports without clipping or silent tracks |
+| Video | Multiple clips | Add, reorder and remove clip entries; confirm export behavior and which clip is rendered |
+| Video | Trim and effects | Preview, trim and local MP4 export work within device memory limits |
+| Web | Landing page / portfolio | Templates load, blocks edit, projects save/reopen and HTML export works |
+| Storage | Upload and delete | Only the signed-in owner can access their own assets |
 
 ## Not yet covered by automated tests
-- Real device/browser farm coverage; GitHub Actions does not emulate all Android hardware.
-- Auth success with a real user password; use a dedicated QA account and never put its password in CI.
-- Live AI provider transactions; require provider secrets and budget approval.
-- Paddle sandbox checkout and signed webhook round-trip; require sandbox credentials and a test transaction.
-- Multi-track video timeline, transitions, effects and audio-preserving render.
-- Full layered-image transform tools (move/scale/rotate) and advanced brush controls.
-- Full custom-domain publishing and DNS/TLS verification.
+
+- Physical Android device/browser coverage and low-memory device behavior.
+- Successful authentication with a real user; use a dedicated QA account and never put its password in CI.
+- Live AI provider transactions; require configured provider secrets, available provider accounts and budget approval.
+- Paddle sandbox checkout and signed webhook round-trip; require sandbox credentials and a real test transaction.
+- True multi-track video compositing, transitions, titles and audio-preserving timeline render.
+- Full image transforms (move, scale, rotate), selection tools and advanced retouching.
+- Custom-domain publishing, DNS and TLS verification.
+- Backend stress/capacity testing and monitoring under sustained load.
