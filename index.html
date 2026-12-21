@@ -376,6 +376,33 @@ function setLanguage(lang){
  const workspace=document.querySelector('#workspace .workspace-top h2');if(workspace)workspace.textContent=a[2];
  const assets=document.querySelector('.asset-zone .section-head h2');if(assets)assets.textContent=a[4];
  const auth=document.querySelector('#authPanel .formrow');if(auth){auth.children[0].textContent=a[5];auth.children[1].textContent=a[6];}
+ const authUi={
+ en:['Forgot password?','Resend confirmation','Save new password','Email address','Password (at least 8 characters)','About'],
+ ar:['نسيت كلمة المرور؟','إعادة إرسال التأكيد','حفظ كلمة المرور الجديدة','البريد الإلكتروني','كلمة المرور (8 أحرف على الأقل)','حول'],
+ fr:['Mot de passe oublié ?','Renvoyer la confirmation','Enregistrer le nouveau mot de passe','Adresse e-mail','Mot de passe (8 caractères minimum)','À propos'],
+ es:['¿Olvidaste tu contraseña?','Reenviar confirmación','Guardar nueva contraseña','Correo electrónico','Contraseña (mínimo 8 caracteres)','Acerca de'],
+ de:['Passwort vergessen?','Bestätigung erneut senden','Neues Passwort speichern','E-Mail-Adresse','Passwort (mindestens 8 Zeichen)','Über uns'],
+ it:['Password dimenticata?','Invia di nuovo la conferma','Salva nuova password','Indirizzo email','Password (almeno 8 caratteri)','Informazioni'],
+ pt:['Esqueceu a senha?','Reenviar confirmação','Salvar nova senha','Endereço de e-mail','Senha (mínimo de 8 caracteres)','Sobre'],
+ ru:['Забыли пароль?','Отправить подтверждение повторно','Сохранить новый пароль','Электронная почта','Пароль (не менее 8 символов)','О проекте'],
+ zh:['忘记密码？','重新发送确认邮件','保存新密码','电子邮箱','密码（至少 8 个字符）','关于'],
+ ja:['パスワードをお忘れですか？','確認メールを再送','新しいパスワードを保存','メールアドレス','パスワード（8文字以上）','概要'],
+ ko:['비밀번호를 잊으셨나요?','확인 이메일 다시 보내기','새 비밀번호 저장','이메일 주소','비밀번호(8자 이상)','소개'],
+ tr:['Şifrenizi mi unuttunuz?','Onay e-postasını yeniden gönder','Yeni parolayı kaydet','E-posta adresi','Parola (en az 8 karakter)','Hakkında'],
+ hi:['पासवर्ड भूल गए?','पुष्टिकरण फिर भेजें','नया पासवर्ड सहेजें','ईमेल पता','पासवर्ड (कम से कम 8 अक्षर)','परिचय'],
+ id:['Lupa kata sandi?','Kirim ulang konfirmasi','Simpan kata sandi baru','Alamat email','Kata sandi (minimal 8 karakter)','Tentang'],
+ bn:['পাসওয়ার্ড ভুলে গেছেন?','নিশ্চিতকরণ আবার পাঠান','নতুন পাসওয়ার্ড সংরক্ষণ করুন','ইমেল ঠিকানা','পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)','পরিচিতি'],
+ ur:['پاس ورڈ بھول گئے؟','تصدیق دوبارہ بھیجیں','نیا پاس ورڈ محفوظ کریں','ای میل پتہ','پاس ورڈ (کم از کم 8 حروف)','تعارف'],
+ nl:['Wachtwoord vergeten?','Bevestiging opnieuw verzenden','Nieuw wachtwoord opslaan','E-mailadres','Wachtwoord (minimaal 8 tekens)','Over'],
+ pl:['Nie pamiętasz hasła?','Wyślij potwierdzenie ponownie','Zapisz nowe hasło','Adres e-mail','Hasło (co najmniej 8 znaków)','O nas'],
+ vi:['Quên mật khẩu?','Gửi lại email xác nhận','Lưu mật khẩu mới','Địa chỉ email','Mật khẩu (ít nhất 8 ký tự)','Giới thiệu'],
+ fa:['گذرواژه را فراموش کرده‌اید؟','ارسال دوباره تأییدیه','ذخیره گذرواژه جدید','نشانی ایمیل','گذرواژه (حداقل ۸ نویسه)','درباره']
+ };
+ const ui=authUi[lang]||authUi.en;
+ if(auth){auth.children[2].textContent=ui[0];auth.children[3].textContent=ui[1];auth.children[4].textContent=ui[2]}
+ const email=document.getElementById('email'),password=document.getElementById('password');
+ if(email)email.placeholder=ui[3];if(password&&!password.value)password.placeholder=ui[4];
+ const about=document.querySelector('nav a:last-child');if(about)about.textContent=ui[5];
  const titles=document.querySelectorAll('.tool h3');const mapped=[7,7,9,8,11,10];titles.forEach((el,i)=>{if(mapped[i]!==undefined)el.textContent=a[mapped[i]]});
  const create=document.querySelector('#projectPanel .formrow button');if(create)create.textContent='＋ '+a[12];
  const upload=document.querySelector('.upload-row button');if(upload)upload.textContent=a[13];
