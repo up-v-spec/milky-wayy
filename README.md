@@ -24,3 +24,14 @@ AI generation requires server-side Supabase secrets: `FAL_KEY` for image/video a
 
 ## Deployment
 See [DEPLOYMENT.md](DEPLOYMENT.md). GitHub Pages must be enabled with **Source = GitHub Actions**. The repository's deploy workflow validates inline JavaScript using `node --check` before uploading the static site. A completed deployment must be confirmed in GitHub Actions before relying on a live URL.
+
+## Security and validation updates
+- The visual theme is black and orange (`#ff6a00`) across the primary and secondary theme rules.
+- Browser uploads now validate file signatures for supported image, video, audio and PDF types before sending data to private storage; this is a client-side defense in depth, not a replacement for server-side validation.
+- GitHub Actions checks inline JavaScript syntax and runs static smoke checks for the 20 language dictionaries, exposed server secrets/provider keys, palette consistency, and upload signature validation.
+- Supabase review confirmed Row Level Security is enabled on all nine `mw_` tables and private Storage object policies scope operations to the authenticated user's folder. No critical security findings were returned by the latest Supabase check.
+
+## Production readiness limits
+- No load test or capacity benchmark has been run. Do not treat the current free hosting configuration as proven for high traffic.
+- Before a public launch, add automated browser/API tests, server-side upload MIME/signature and size enforcement, rate limits at the edge, monitoring/alerts, backups, and a staged load test. Increase Supabase and provider capacity based on measured usage.
+- A GitHub Actions run for the latest commits was not returned by the connected repository status lookup, so deployment success is not yet confirmed.
