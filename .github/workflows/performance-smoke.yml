@@ -1,0 +1,28 @@
+name: MILKY WAY performance smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'tests/performance-smoke.js'
+      - '.github/workflows/performance-smoke.yml'
+permissions:
+  contents: read
+concurrency:
+  group: milky-way-performance-smoke
+  cancel-in-progress: true
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+      - name: Run conservative public homepage load test
+        env:
+          BASE_URL: https://up-v-spec.github.io/milky-wayy/
+        run: k6 run tests/performance-smoke.js
