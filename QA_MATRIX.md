@@ -14,7 +14,7 @@
 | Auth | Confirmed test account | Valid credentials create a session and reveal workspace |
 | Auth | Invalid credentials | Clear error without exposing sensitive details |
 | Auth | New signup | Confirmation email and clear rate-limit feedback |
-| Auth | Password recovery | Reset email and valid return URL |
+| Auth | Password recovery | Reset email, PASSWORD_RECOVERY callback, new password update and valid return URL |\n| Auth | Confirmation resend | Pending account can request a new confirmation email with rate-limit feedback |\n| Auth | Recovery completion | New password is saved through updateUser after a valid recovery session |\n| Localization | Language switch | Auth labels/placeholders, nav labels and RTL direction update for all 20 supported locales |
 | Image | Base image and added layers | Layer selection, opacity, reorder, remove and mask brush behave correctly |
 | Image | Export and save | PNG downloads; signed-in user can save to private assets |
 | Audio | Two or more source files | Tracks load and play together; per-track gain values persist when playback starts, with master volume applied to the mix |
@@ -28,7 +28,7 @@
 ## Not yet covered by automated tests
 
 - Physical Android device/browser coverage and low-memory device behavior.
-- Successful authentication with a real user; use a dedicated QA account and never put its password in CI.
+- Successful authentication with a real user; use a dedicated QA account and never put its password in CI. Supabase hosted default SMTP currently has restrictive recipient/hourly limits; public signup requires verified custom SMTP and the production redirect URL allow-list.
 - Live AI provider transactions; require configured provider secrets, available provider accounts and budget approval.
 - Paddle sandbox checkout and signed webhook round-trip; require sandbox credentials and a real test transaction.
 - True multi-track video compositing, transitions, titles and audio-preserving timeline render. The current clip queue is an ordered list only; export currently processes the first clip.
