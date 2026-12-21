@@ -6,6 +6,8 @@ Mobile-first creative workspace with private project storage, media generation, 
 - Supabase email/password authentication and user-owned projects protected by RLS.
 - Private media library: upload, preview, open and delete user-owned assets.
 - Browser image editor: brightness, contrast and saturation; PNG export and save to private storage.
+- Multi-track audio mixing with per-track gain and WebM mix recording (browser Web Audio / MediaRecorder support required).
+- Account recovery through Supabase email password-reset flow.
 - Local video utility: browser-side FFmpeg trim and MP4 export (device memory and codec support dependent).
 - Audio waveform utility: local file preview, waveform navigation and playback using WaveSurfer.js.
 - Open-source notices and license inventory: `OPEN_SOURCE_NOTICES.md`.
