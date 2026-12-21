@@ -4,7 +4,7 @@
 
 - `.github/workflows/deploy.yml`: inline JavaScript syntax validation, static security checks, duplicate-ID check and feature-hook smoke checks.
 - `.github/workflows/performance-smoke.yml`: k6 homepage smoke test at 10 virtual users for 30 seconds; p95 target under 2 seconds and failed-request rate under 1%. This is not a backend capacity test.
-- Latest previously confirmed run for commit `35ab2306de8171fee7d366d3ff902d0f086ffda3`: deployment, static security analysis and performance smoke test all completed successfully. Reconfirm Actions after subsequent commits.
+- Latest deployment build and static security smoke checks have passed on the most recent homepage change; the matching k6 performance run and CodeQL analysis are still running. Check the Actions links in the repository before treating those jobs as final.
 
 ## Manual Android Chrome matrix
 
@@ -35,3 +35,12 @@
 - Full image transforms (move, scale, rotate), selection tools and advanced retouching.
 - Custom-domain publishing, DNS and TLS verification.
 - Backend stress/capacity testing and monitoring under sustained load.
+
+## Verified backend hardening (2026-12-21)
+
+- All public-schema tables have RLS enabled.
+- The MILKY WAY asset bucket is private. Storage policies scope object paths to the authenticated user's UUID.
+- Ten legacy owner-scoped policies were tightened to the authenticated role and scalar auth UID checks; the ten RLS init-plan warnings were cleared.
+- Three missing foreign-key indexes were added and the performance advisor reports no remaining unindexed foreign-key findings.
+- The shared SecureCheck SECURITY DEFINER RPC now uses an empty search_path. Its authenticated grant remains because the companion scanner depends on the RPC.
+- Remaining security warnings: leaked-password protection is disabled in project Auth settings (Supabase documents the feature as Pro-and-above); authenticated callers can execute the shared scanner RPC by design.
