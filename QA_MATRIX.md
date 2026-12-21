@@ -44,3 +44,7 @@
 - Three missing foreign-key indexes were added and the performance advisor reports no remaining unindexed foreign-key findings.
 - The shared SecureCheck SECURITY DEFINER RPC now uses an empty search_path. Its authenticated grant remains because the companion scanner depends on the RPC.
 - Remaining security warnings: leaked-password protection is disabled in project Auth settings (Supabase documents the feature as Pro-and-above); authenticated callers can execute the shared scanner RPC by design.
+
+## Production authentication follow-up
+
+See [AUTH_SETUP.md](./AUTH_SETUP.md) for required Supabase Dashboard settings. Frontend callback handling and rate-limit UX are updated, but live public signup/recovery cannot be fully validated until the production redirect URL is allow-listed and custom SMTP is configured. Existing user passwords are not available to the database or repository; test with a confirmed QA account and the recovery flow.
