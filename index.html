@@ -427,7 +427,7 @@ async function subscribeToPlan(plan,button){
 let mwVideoObjectUrl=null,mwFfmpeg=null,mwWave=null,mwWaveReady=null;
 function openVideoStudio(){document.getElementById('videoModal').classList.add('open')}
 function closeVideoStudio(){document.getElementById('videoModal').classList.remove('open')}
-function resetVideoStudio(){const v=document.getElementById('mwVideoPreview');v.pause();v.removeAttribute('src');v.load();v.style.display='none';if(mwVideoObjectUrl)URL.revokeObjectURL(mwVideoObjectUrl);mwVideoObjectUrl=null;document.getElementById('mwVideoFile').value='';document.getElementById('mwVideoDownload').hidden=true;document.getElementById('mwVideoStatus').textContent='Choose an MP4 or WebM video to begin.'}
+function resetVideoStudio(){const v=document.getElementById('mwVideoPreview');v.pause();v.removeAttribute('src');v.load();v.style.display='none';if(mwVideoObjectUrl)URL.revokeObjectURL(mwVideoObjectUrl);mwVideoObjectUrl=null;mwVideoFiles=[];document.getElementById('mwVideoTracks').innerHTML='';document.getElementById('mwVideoFile').value='';document.getElementById('mwVideoDownload').hidden=true;document.getElementById('mwVideoStatus').textContent='Choose an MP4 or WebM video to begin.'}
 
 let mwVideoFiles=[],mwVideoUrls=[];
 function renderVideoTracks(){const el=document.getElementById('mwVideoTracks');if(!el)return;el.innerHTML=mwVideoFiles.map((f,i)=>'<div class="project"><strong>Track '+(i+1)+': '+escapeHtml(f.name)+'</strong><small>'+Math.round(f.size/1024/1024*10)/10+' MB</small><div class="project-actions"><button class="btn small secondary" onclick="moveVideoTrack('+i+',-1)">↑</button><button class="btn small secondary" onclick="moveVideoTrack('+i+',1)">↓</button><button class="btn small secondary" onclick="removeVideoTrack('+i+')">Remove</button></div></div>').join('')}
@@ -437,7 +437,7 @@ function addVideoFiles(files){for(const f of Array.from(files||[])){if(!/^video\
 
 document.getElementById('mwVideoFile')?.addEventListener('change',e=>addVideoFiles(e.target.files));
 async function processLocalVideo(){
- const file=document.getElementById('mwVideoFile').files?.[0],start=Number(document.getElementById('mwTrimStart').value),end=Number(document.getElementById('mwTrimEnd').value),btn=document.getElementById('mwProcessVideo');
+ const file=mwVideoFiles[0]||document.getElementById('mwVideoFile').files?.[0],start=Number(document.getElementById('mwTrimStart').value),end=Number(document.getElementById('mwTrimEnd').value),btn=document.getElementById('mwProcessVideo');
  if(!file){setMessage('mwVideoStatus','Choose a video first.');return}
  if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start){setMessage('mwVideoStatus','Enter a valid start and end time.');return}
  btn.disabled=true;setMessage('mwVideoStatus','Loading the local video engine. Keep this tab open…');
@@ -453,7 +453,7 @@ async function processLocalVideo(){
   const util=window.mwFfmpegUtil,ext=file.type==='video/webm'?'webm':(file.type==='video/quicktime'?'mov':'mp4'),input='input.'+ext,output='milky-way-export.mp4';
   await mwFfmpeg.writeFile(input,await util.fetchFile(file));
   const duration=end-start;
-  await mwFfmpeg.exec(['-ss',String(start),'-i',input,'-t',String(duration),'-c:v','libx264','-preset','ultrafast','-c:a','aac','-movflags','+faststart',output]);
+  const effect=document.getElementById('mwVideoEffect')?.value||'none',vf=effect==='grayscale'?'hue=s=0':effect==='vintage'?'eq=contrast=1.12:saturation=0.72:brightness=0.03':effect==='bright'?'eq=brightness=0.06:contrast=1.08':'null';await mwFfmpeg.exec(['-ss',String(start),'-i',input,'-t',String(duration),'-vf',vf,'-c:v','libx264','-preset','ultrafast','-c:a','aac','-movflags','+faststart',output]);
   const bytes=await mwFfmpeg.readFile(output),blob=new Blob([bytes.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob),link=document.getElementById('mwVideoDownload');
   if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.dataset.url=url;link.href=url;link.hidden=false;setMessage('mwVideoStatus','Export complete. Download your edited MP4.');
   await mwFfmpeg.deleteFile(input);await mwFfmpeg.deleteFile(output);
