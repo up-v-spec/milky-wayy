@@ -6,11 +6,21 @@ Mobile-first creative workspace with private project storage, media generation, 
 - Supabase email/password authentication and user-owned projects protected by RLS.
 - Private media library: upload, preview, open and delete user-owned assets.
 - Browser image editor: brightness, contrast and saturation; PNG export and save to private storage.
+- Local video utility: browser-side FFmpeg trim and MP4 export (device memory and codec support dependent).
+- Audio waveform utility: local file preview, waveform navigation and playback using WaveSurfer.js.
+- Open-source notices and license inventory: `OPEN_SOURCE_NOTICES.md`.
 - GrapesJS landing-page and portfolio builder, reusable blocks, save/reopen and standalone HTML export.
 - Media previews for generated or uploaded images, audio and video.
 - AI generation is routed through the authenticated Supabase Edge Function `creative-generate`: FLUX Pro image, Kling video and ElevenLabs multilingual speech. Jobs and outputs are stored in the user's private library.
 - Paddle checkout functions are deployed; plan activation depends on verified webhook processing.
 - PWA manifest and service worker for Android installation.
+
+## Current limitations
+- The video tool is a trim/export utility, not yet a full multi-track nonlinear editor with transitions, titles, effects or timeline mixing.
+- The audio tool currently visualizes and plays a single audio file; multitrack mixing, recording and mastering are not yet implemented.
+- The image tool is a basic adjustment editor; layers, masks and advanced retouching remain future work.
+- Browser-based FFmpeg may be memory-intensive on mobile devices. Use short clips on phones until device testing is completed.
+- The integrated UI uses MILKY WAY branding while third-party copyright and license notices remain in `OPEN_SOURCE_NOTICES.md`.
 
 ## Provider prerequisites
 AI generation requires server-side Supabase secrets: `FAL_KEY` for image/video and `ELEVENLABS_API_KEY` plus `ELEVENLABS_DEFAULT_VOICE_ID` for speech. Never put provider secrets in frontend code. The UI reports missing configuration when a provider is unavailable. Provider calls incur provider charges and are subject to account balance, model availability and app quota.
