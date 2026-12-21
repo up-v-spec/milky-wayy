@@ -57,6 +57,7 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text(encoding="utf-8")
+          lang_block = html.split("const MW_LANGS={", 1)[1].split("};", 1)[0]
           checks = {
               "20 language dictionaries": len(re.findall(r"(?m)\\b[a-z]{2}:\\[", html)) >= 20,
               "no server-side Supabase secret in browser": "SUPABASE_SERVICE_ROLE_KEY" not in html and "SUPABASE_SECRET_KEYS" not in html,
