@@ -1,5 +1,5 @@
 const CACHE = 'milky-way-shell-v12';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/milky-way-mark.svg', './assets/milky-way-social.svg', './assets/favicon.svg'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/milky-way-mark.svg', './assets/milky-way-social.svg', './assets/og-milky-way.svg', './assets/favicon.svg', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
   self.skipWaiting();
