@@ -1,46 +1,26 @@
 # MILKY WAY
 
-A mobile-first creative workspace for managing projects and private media assets, editing images in the browser, building landing pages and portfolios, and accessing server-side AI generation.
+Mobile-first creative workspace with private project storage, media generation, image editing and visual website creation.
 
-## Working now
-- Supabase email/password authentication.
-- Owner-scoped projects with Row Level Security.
-- Private Storage bucket `milky-way-assets` with per-user object paths and MIME/size restrictions.
-- Private asset library: upload, signed preview links, and deletion.
-- Browser image adjustments with PNG export and save-to-library.
-- GrapesJS landing-page and portfolio starter builder with project save/reopen and HTML export.
-- 20-language selector with RTL support for Arabic, Urdu and Persian.
-- Distinctive black/emerald identity, transparent vector mark, modern Arabic/Latin fonts and CSS 3D orbit effects.
-- Supabase Edge Function `creative-generate` deployed with JWT verification, user ownership checks, server-side provider secrets, daily job guard and private output storage for supported providers.
-- GitHub Actions validates inline JavaScript and deploys GitHub Pages.
+## Connected capabilities
+- Supabase email/password authentication and user-owned projects protected by RLS.
+- Private media library: upload, preview, open and delete user-owned assets.
+- Browser image editor: brightness, contrast and saturation; PNG export and save to private storage.
+- GrapesJS landing-page and portfolio builder, reusable blocks, save/reopen and standalone HTML export.
+- Media previews for generated or uploaded images, audio and video.
+- AI generation is routed through the authenticated Supabase Edge Function `creative-generate`: FLUX Pro image, Kling video and ElevenLabs multilingual speech. Jobs and outputs are stored in the user's private library.
+- Paddle checkout functions are deployed; plan activation depends on verified webhook processing.
+- PWA manifest and service worker for Android installation.
 
-## AI provider connections
-The server adapter supports:
-- Images: fal.ai FLUX Pro.
-- Video generation: fal.ai Kling v3 Standard queue.
-- Voice: ElevenLabs multilingual text-to-speech.
+## Provider prerequisites
+AI generation requires server-side Supabase secrets: `FAL_KEY` for image/video and `ELEVENLABS_API_KEY` plus `ELEVENLABS_DEFAULT_VOICE_ID` for speech. Never put provider secrets in frontend code. The UI reports missing configuration when a provider is unavailable. Provider calls incur provider charges and are subject to account balance, model availability and app quota.
 
-**Live generation requires provider credentials.** Set `FAL_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_DEFAULT_VOICE_ID`, and the exact `MW_ALLOWED_ORIGINS` in Supabase Edge Function Secrets. These credentials are not present in this repository and must never be added to browser code. Test provider jobs and billing limits before enabling generation to end users.
-
-## Not production-complete
-- Full multi-track video editor and rendering integration.
-- Professional layer-based image editor SDK integration.
-- Public portfolio publishing, verified custom domains and TLS routing.
-- Complete human-reviewed translations across every page and every error state.
-- Billing, usage metering and abuse/fraud controls.
-- Independent penetration testing and final security sign-off.
-
-See [INTEGRATIONS_AND_SECURITY.md](INTEGRATIONS_AND_SECURITY.md) for setup, security boundaries, open-source candidates and release checklist.
-
-## Backend and security
-- Supabase project is shared with an existing separate application. MILKY WAY tables use the `mw_` prefix.
-- RLS and owner policies are enabled on MILKY WAY tables.
-- Browser privileges on `mw_jobs` are read-only; the Edge Function creates and updates jobs server-side.
-- The storage bucket is private; service-role and provider secrets are server-side only.
-- Existing shared-project warnings are documented. Do not modify the other application's data or functions without an impact review.
+## Backend
+- Supabase project `ztmjdtysyiplehjsjrev`; MILKY WAY tables use the `mw_` prefix.
+- Private Storage bucket: `milky-way-assets`.
+- Per-user RLS and asset object path isolation.
+- Existing Supabase Edge Functions: `creative-generate`, `paddle-checkout`, `paddle-webhook`.
+- The Supabase project is shared with another application; unrelated tables/functions were not modified.
 
 ## Deployment
-GitHub Pages source must be set to GitHub Actions. Follow [INTEGRATIONS_AND_SECURITY.md](INTEGRATIONS_AND_SECURITY.md) before enabling public AI usage.
-
-## Payments
-Dedicated billing tables, the authenticated Paddle checkout endpoint, and a signature-verified Paddle webhook endpoint are deployed. The pricing UI is in place. Paddle onboarding, API secrets, Sandbox price IDs, webhook setup and end-to-end testing remain required; no real payments are enabled. Weighted generation credits are reserved atomically on the server. See [BILLING_AND_WHITE_LABEL.md](BILLING_AND_WHITE_LABEL.md).
+See [DEPLOYMENT.md](DEPLOYMENT.md). GitHub Pages must be enabled with **Source = GitHub Actions**. The repository's deploy workflow validates inline JavaScript using `node --check` before uploading the static site. A completed deployment must be confirmed in GitHub Actions before relying on a live URL.
