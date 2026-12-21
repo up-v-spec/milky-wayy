@@ -91,3 +91,7 @@ The workflow also checks the neon emerald palette, responsive overflow protectio
 
 - Added covering indexes for `mw_jobs.project_id`, `mw_usage_events.job_id`, and `scan_usage_events.scan_id` after Supabase identified these three unindexed foreign keys. The indexes were created and verified in the connected database; source SQL is in `supabase/migrations/20261221150000_index_foreign_key_columns.sql`.
 - Hardened the shared SecureCheck `persist_scan_with_results` SECURITY DEFINER RPC with an empty `search_path`; the body uses schema-qualified application objects and still enforces `auth.uid()`. The authenticated EXECUTE grant is intentionally retained because the companion scanner uses this RPC.
+
+## Authentication setup
+
+Production authentication uses the canonical GitHub Pages callback. See [AUTH_SETUP.md](./AUTH_SETUP.md) for the exact Supabase URL allow-list and custom SMTP configuration required before public signup, confirmation and password recovery can work reliably. The frontend includes session persistence, confirmation/recovery callback handling and rate-limit feedback; SMTP credentials must remain in Supabase Dashboard and must never be committed to this repository.
