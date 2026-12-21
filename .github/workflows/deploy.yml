@@ -61,7 +61,9 @@ jobs:
               "20 language dictionaries": len(re.findall(r"^[a-z]{2}:\[", html, re.M)) == 20,
               "no server-side Supabase secret in browser": "SUPABASE_SERVICE_ROLE_KEY" not in html and "SUPABASE_SECRET_KEYS" not in html,
               "no provider API key literals": "xi-api-key" not in html and "FAL_KEY" not in html,
-              "black/orange palette": "--orange:#ff6a00" in html,
+              "black/orange palette": "--orange:#ff6a00" in html and "#13c995" not in html.lower(),
+              "brand mark is orange": "#FF6A00" in Path("assets/milky-way-mark.svg").read_text(encoding="utf-8"),
+              "PWA theme is black": '"theme_color": "#090909"' in Path("manifest.webmanifest").read_text(encoding="utf-8"),
               "file signature validation": "validateUploadSignature(file)" in html,
               "no escaped source line break": r"\nfunction openPortfolioBuilder" not in html,
           }
