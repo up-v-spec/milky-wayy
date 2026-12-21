@@ -4,7 +4,7 @@ A mobile-first creative workspace for image, video, audio and web creation, with
 
 ## Implemented capabilities
 
-- Supabase email/password authentication, password recovery and user-owned projects protected by Row Level Security.
+- Supabase email/password authentication with confirmation resend, password recovery completion, user-owned projects protected by Row Level Security, and localized authentication controls across 20 supported locales. Public email delivery still requires verified custom SMTP and a correct Auth redirect allow-list.
 - Private media library for uploading, previewing, opening and deleting user-owned assets.
 - Browser image editor with brightness, contrast and saturation adjustments, PNG export, and save-to-library support.
 - Image layer stack with opacity, layer ordering and a mask-painting brush. Advanced transform and professional retouching tools are not yet complete.
@@ -14,7 +14,7 @@ A mobile-first creative workspace for image, video, audio and web creation, with
 - GrapesJS landing-page and portfolio builder with reusable blocks, project save/reopen and standalone HTML export.
 - AI generation routed through the authenticated Supabase Edge Function `creative-generate`: FLUX image, Kling video and ElevenLabs speech. Actual generation requires configured provider secrets, provider account availability and quota.
 - Paddle checkout and webhook Edge Functions are deployed; paid-plan activation must be verified with a real sandbox transaction and signed webhook before being treated as production-ready.
-- PWA manifest and service worker for Android installation.
+- PWA manifest and service worker for Android installation (shell cache v10).
 
 ## Current limitations
 
@@ -71,3 +71,14 @@ The workflow also checks the neon emerald palette, responsive overflow protectio
 - Intensified neon emerald button and orbit glow while preserving reduced-motion handling.
 - Updated UI copy and QA documentation to avoid claiming that the video clip queue renders transitions or composites multiple clips. It currently exports the first clip only.
 - Added GitHub Actions regression checks for persistent audio gain, microphone stream cleanup and honest video feature labeling.
+
+
+## Latest auth and localization maintenance (2026-12-21)
+
+- Added confirmation-email resend with clear rate-limit and unauthorized-recipient guidance.
+- Added the password-recovery completion flow using the Supabase PASSWORD_RECOVERY event and updateUser.
+- Standardized the callback URL to the deployed GitHub Pages path.
+- Localized core authentication controls and input placeholders across the 20 supported locale choices, including RTL direction for Arabic, Persian and Urdu.
+- Added CI regression checks for signup, password login, confirmation resend, password recovery and localized auth controls.
+- Bumped the PWA shell cache to v10 so installed clients fetch the updated authentication UI.
+- Public signup email delivery remains dependent on verified SMTP configuration; the hosted default email service has strict sending limits and recipient restrictions.
