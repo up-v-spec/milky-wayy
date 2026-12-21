@@ -82,3 +82,9 @@ The workflow also checks the neon emerald palette, responsive overflow protectio
 - Added CI regression checks for signup, password login, confirmation resend, password recovery and localized auth controls.
 - Bumped the PWA shell cache to v12 so installed clients fetch the updated authentication UI.
 - Public signup email delivery remains dependent on verified SMTP configuration; the hosted default email service has strict sending limits and recipient restrictions.
+
+## Security maintenance
+
+- On 2026-12-21, legacy owner-scoped policies on `profiles`, `scans`, `findings`, `scan_category_summaries`, `subscriptions`, and `scan_usage_events` were tightened to the `authenticated` role and changed to scalar `(select auth.uid())` checks. Supabase's performance advisor no longer reports the 10 RLS initialization-plan warnings after verification.
+- The existing `persist_scan_with_results` SECURITY DEFINER RPC remains callable by authenticated users because the companion SecureCheck scanner depends on it. Its body checks `auth.uid()` and writes records only for that authenticated user. Do not revoke it without migrating that companion application first.
+- Leaked-password protection is still disabled at the Supabase Auth project level. Supabase documents this control as available on Pro plans and above; the current free project cannot enable it. The app enforces an eight-character minimum on new passwords, but this is not equivalent to breached-password screening.
