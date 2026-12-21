@@ -181,7 +181,7 @@ header .brand{direction:ltr;unicode-bidi:isolate;white-space:nowrap;flex-shrink:
 <script>
 const SUPABASE_URL='https://ztmjdtysyiplehjsjrev.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_JL31IVFjoNoAurUGZodQVA_0Zx4EsLF';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null, editor=null, editingProjectId=null;
 document.getElementById('year').textContent=new Date().getFullYear();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -333,7 +333,7 @@ let authReady=false;
 let authStateEventSeen=false;
 db.auth.onAuthStateChange((event,session)=>{authStateEventSeen=true;currentUser=session?.user||null;authReady=true;if(event==='PASSWORD_RECOVERY'){document.getElementById('authPanel').hidden=false;document.getElementById('projectPanel').hidden=true;document.getElementById('saveNewPassword').hidden=false;document.getElementById('password').value='';document.getElementById('password').autocomplete='new-password';setMessage('authMessage','Recovery link verified. Enter a new password, then choose Save new password.')}else if(event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='SIGNED_OUT'){updateAuthUI()} });
 db.auth.getSession().then(({data,error})=>{if(error)throw error;if(!authStateEventSeen){currentUser=data.session?.user||null;authReady=true;updateAuthUI()}}).catch(e=>{setMessage('authMessage','Session check failed: '+authErrorMessage(e));document.getElementById('authStatus').textContent='Authentication service unavailable';});
-(function handleAuthCallbackErrors(){const params=new URLSearchParams(location.search);const hash=new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\?/,' '));const error=params.get('error_description')||params.get('error')||hash.get('error_description')||hash.get('error');if(error){setMessage('authMessage','Authentication link could not be completed: '+decodeURIComponent(error.replace(/\+/g,' ')));history.replaceState({},document.title,MW_AUTH_REDIRECT)}})();
+(function handleAuthCallbackErrors(){const params=new URLSearchParams(location.search);const hash=new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\?/,''));const error=params.get('error_description')||params.get('error')||hash.get('error_description')||hash.get('error');if(error){setMessage('authMessage','Authentication link could not be completed: '+decodeURIComponent(error.replace(/\+/g,' ')));history.replaceState({},document.title,MW_AUTH_REDIRECT)}})();
 document.getElementById('password')?.addEventListener('keydown',e=>{if(e.key==='Enter'){if(!document.getElementById('saveNewPassword').hidden)updateRecoveredPassword();else signIn()}});
 window.addEventListener('online',()=>{if(!currentUser)setMessage('authMessage','Connection restored. You can try signing in again.')});
 
