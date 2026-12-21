@@ -59,12 +59,18 @@ footer{border-color:#292929}
 <div class="grid">
 <article class="tool"><div class="glyph">✦</div><h3>Image generation</h3><p>Create high-resolution visual concepts with a professional AI model.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('image')">Open image studio</button></article>
 <article class="tool"><div class="glyph">◉</div><h3>Image editing</h3><p>Adjust brightness, contrast and saturation, then export or save to your private library.</p><button class="btn small" style="margin-top:13px" onclick="openImageEditor()">Launch image editor</button></article>
-<article class="tool"><div class="glyph">▶</div><h3>Video generation</h3><p>Generate cinematic clips from text prompts.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('video')">Open video studio</button></article>
-<article class="tool"><div class="glyph">♫</div><h3>Audio studio</h3><p>Generate natural multilingual voiceovers.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('audio')">Open audio studio</button></article>
-<article class="tool"><div class="glyph">▤</div><h3>Professional video timeline</h3><p>Multi-track editing, trimming, transitions and local MP4 export through WebCodecs.</p><a class="btn small" style="margin-top:13px" href="https://freecut-sandy.vercel.app" target="_blank" rel="noopener noreferrer">Open local video editor ↗</a><span class="tag">Independent editor · not synced to account yet</span></article>
-<article class="tool"><div class="glyph">✎</div><h3>Advanced image editor preview</h3><p>Layered editing SDK preview with crop, adjustments, filters, annotations and undo/redo.</p><a class="btn small" style="margin-top:13px" href="https://editx-sdk.vercel.app" target="_blank" rel="noopener noreferrer">Open editor preview ↗</a><span class="tag">SDK preview · integration pending</span></article>
+<article class="tool"><div class="glyph">▶</div><h3>Video generation</h3><p>Create cinematic clips from prompts, then continue editing in your workspace.</p><button class="btn small" style="margin-top:13px" onclick="openGeneration('video')">Open video studio</button></article>
+<article class="tool"><div class="glyph">♫</div><h3>Audio studio</h3><p>Create voiceovers and preview audio with a waveform inside MILKY WAY.</p><button class="btn small" style="margin-top:13px" onclick="openAudioStudio()">Open audio studio</button></article>
+<article class="tool"><div class="glyph">▤</div><h3>Video editing studio</h3><p>Import a clip, trim it, convert formats and export an MP4 locally in your browser.</p><button class="btn small" style="margin-top:13px" onclick="openVideoStudio()">Open video editor</button></article>
+<article class="tool"><div class="glyph">✎</div><h3>Advanced image studio</h3><p>Edit brightness, contrast and saturation, then save the result to your private library.</p><button class="btn small" style="margin-top:13px" onclick="openImageEditor()">Open image studio</button></article>
 <article class="tool"><div class="glyph">⌘</div><h3>Landing page builder</h3><p>Design a responsive page with a visual drag-and-drop editor.</p><button class="btn small" style="margin-top:13px" onclick="openLandingBuilder()">Launch page builder</button></article>
 <article class="tool"><div class="glyph">▧</div><h3>Portfolio builder</h3><p>Create a portfolio with editable projects, profile and contact sections.</p><button class="btn small" style="margin-top:13px" onclick="openPortfolioBuilder()">Create portfolio</button></article>
+</div></section>
+<section id="integrated-studios"><div class="section-head"><div><div class="eyebrow">CONNECTED CREATIVE ENGINES</div><h2>One universe. Every tool.</h2></div><p>Integrated into your MILKY WAY workspace</p></div>
+<div class="grid">
+<article class="tool"><div class="glyph">▣</div><h3>Website & portfolio canvas</h3><p>Build responsive landing pages and portfolios with drag-and-drop blocks and editable sections.</p><button class="btn small" style="margin-top:13px" onclick="openLandingBuilder()">Open web studio</button></article>
+<article class="tool"><div class="glyph">◌</div><h3>Audio waveform lab</h3><p>Preview, seek and inspect your audio files with an interactive waveform.</p><button class="btn small" style="margin-top:13px" onclick="openAudioStudio()">Open waveform lab</button></article>
+<article class="tool"><div class="glyph">▧</div><h3>Local video processor</h3><p>Trim and convert media in your browser without uploading source footage to a third-party editor.</p><button class="btn small" style="margin-top:13px" onclick="openVideoStudio()">Open processor</button></article>
 </div></section>
 <section id="pricing"><div class="section-head"><div><div class="eyebrow">MEMBERSHIP</div><h2>Choose your creative power.</h2></div><p>Verified subscriptions · Private workspace</p></div>
 <div class="grid">
@@ -219,7 +225,9 @@ async function deleteProject(id){if(!confirm('Delete this project?'))return;cons
 async function openSavedBuilder(id){const {data,error}=await db.from('mw_projects').select('id,name,project_type,content').eq('id',id).single();if(error){setMessage('projectMessage',error.message);return}editingProjectId=id;currentProjectType=data.project_type||'landing_page';openBuilder(data.content||{});if(data.content&&data.content.grapesProject&&editor)editor.loadProjectData(data.content.grapesProject)}
 function openBuilder(projectData){if(!projectData)editingProjectId=null;if(!currentProjectType)currentProjectType='landing_page';document.getElementById('builderModal').classList.add('open');if(!editor){editor=grapesjs.init({container:'#gjs',height:'100%',width:'auto',storageManager:false,panels:{defaults:[]},blockManager:{appendTo:'#gjs-blocks',blocks:[{id:'section',label:'Section',content:'<section style="padding:40px 20px"><h2>Section title</h2><p>Add your content here.</p></section>'},{id:'hero',label:'Hero',content:'<section style="padding:70px 24px;text-align:center"><h1>Big headline</h1><p>Supporting message</p><a href="#">Get started</a></section>'},{id:'image',label:'Image',content:'<img src="https://placehold.co/900x500" alt="Image" style="max-width:100%">'},{id:'button',label:'Button',content:'<a href="#" style="display:inline-block;padding:12px 20px;background:#ff6a00;color:#090909">Click here</a>'}]},deviceManager:{devices:[{name:'Desktop',width:''},{name:'Mobile',width:'375px'}]},canvas:{styles:[]},fromElement:false});editor.setComponents('<section style="padding:70px 24px;text-align:center;font-family:Arial"><h1 style="font-size:42px">Your next big idea</h1><p>Design your landing page here.</p><a href="#" style="display:inline-block;padding:12px 20px;background:#ff6a00;color:#090909;text-decoration:none">Get started</a></section>');editor.setStyle('body{margin:0}');}if(projectData&&projectData.grapesProject)editor.loadProjectData(projectData.grapesProject)}
 function closeBuilder(){document.getElementById('builderModal').classList.remove('open')}
-function exportBuilder(){if(!editor){alert('Open the page builder first.');return}const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MILKY WAY page</title><style>'+editor.getCss()+'</style></head><body>'+editor.getHtml()+'</body></html>';const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='milky-way-page.html';a.click();URL.revokeObjectURL(url)}
+function exportBuilder(){if(!editor){alert('Open the page builder first.');return}const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MILKY WAY page</title><style>'+editor.getCss()+'</style></head><body>'+editor.getHtml()+'<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="MILKY WAY video editor"><div class="modal-card"><div class="modal-head"><strong>▶ MILKY WAY · Video Studio</strong><button class="close" onclick="closeVideoStudio()">Close</button></div><div class="modal-body" style="padding:18px"><p class="sub">Local processing: your source video stays in this browser until you choose to save an export.</p><input id="mwVideoFile" class="field" type="file" accept="video/mp4,video/webm,video/quicktime"><video id="mwVideoPreview" controls playsinline style="display:none;width:100%;max-height:42vh;background:#050505;margin-top:12px;border-radius:10px"></video><div class="formrow" style="margin-top:12px"><label class="sub">Start (seconds)<input id="mwTrimStart" class="field" type="number" min="0" step="0.1" value="0"></label><label class="sub">End (seconds)<input id="mwTrimEnd" class="field" type="number" min="0" step="0.1" value="5"></label></div><div class="formrow"><button id="mwProcessVideo" class="btn" onclick="processLocalVideo()">Trim & export MP4</button><button class="btn secondary" onclick="resetVideoStudio()">Reset</button></div><div id="mwVideoStatus" class="message" role="status" aria-live="polite">Choose an MP4 or WebM video to begin. Processing may use substantial phone memory and battery.</div><a id="mwVideoDownload" class="btn" hidden download="milky-way-edit.mp4">Download edited video</a></div></div></div>
+<div class="modal" id="audioModal" role="dialog" aria-modal="true" aria-label="MILKY WAY audio studio"><div class="modal-card"><div class="modal-head"><strong>♫ MILKY WAY · Audio Studio</strong><button class="close" onclick="closeAudioStudio()">Close</button></div><div class="modal-body" style="padding:18px"><input id="mwAudioFile" class="field" type="file" accept="audio/*"><div id="mwWaveform" style="min-height:110px;margin:18px 0;background:#101010;border:1px solid #292929;border-radius:10px;padding:10px"></div><div class="formrow"><button class="btn" onclick="playAudioWave()">Play / Pause</button><button class="btn secondary" onclick="resetAudioWave()">Clear</button></div><div id="mwAudioStatus" class="message" role="status" aria-live="polite">Choose an audio file to inspect its waveform.</div></div></div></div>
+</body></html>';const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='milky-way-page.html';a.click();URL.revokeObjectURL(url)}
 async function saveBuilder(){if(!currentUser){alert('Sign in to save your page.');return}if(!editor)return;const content={grapesProject:editor.getProjectData(),html:editor.getHtml(),css:editor.getCss()};if(editingProjectId){const {error}=await db.from('mw_projects').update({content,updated_at:new Date().toISOString()}).eq('id',editingProjectId);if(error){alert('Save failed: '+error.message);return}}else{const name=prompt('Name this landing page:','My landing page');if(!name)return;const {data,error}=await db.from('mw_projects').insert({user_id:currentUser.id,name,project_type:currentProjectType,content}).select('id').single();if(error){alert('Save failed: '+error.message);return}editingProjectId=data.id}alert('Project saved to your MILKY WAY workspace.');loadProjects()}
 db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI()});
 db.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateAuthUI()});
@@ -351,6 +359,51 @@ async function subscribeToPlan(plan,button){
  }catch(e){out.textContent=e.message||'Unable to start checkout. Check the Paddle sandbox configuration.'}
  finally{if(button)button.disabled=false}
 }
+
+
+let mwVideoObjectUrl=null,mwFfmpeg=null,mwWave=null,mwWaveReady=null;
+function openVideoStudio(){document.getElementById('videoModal').classList.add('open')}
+function closeVideoStudio(){document.getElementById('videoModal').classList.remove('open')}
+function resetVideoStudio(){const v=document.getElementById('mwVideoPreview');v.pause();v.removeAttribute('src');v.load();v.style.display='none';if(mwVideoObjectUrl)URL.revokeObjectURL(mwVideoObjectUrl);mwVideoObjectUrl=null;document.getElementById('mwVideoFile').value='';document.getElementById('mwVideoDownload').hidden=true;document.getElementById('mwVideoStatus').textContent='Choose an MP4 or WebM video to begin.'}
+document.getElementById('mwVideoFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>250*1024*1024){e.target.value='';setMessage('mwVideoStatus','Choose a file smaller than 250 MB for browser processing.');return}if(!/^video\/(mp4|webm|quicktime)$/.test(f.type)){e.target.value='';setMessage('mwVideoStatus','Unsupported video type. Choose MP4, WebM or MOV.');return}if(mwVideoObjectUrl)URL.revokeObjectURL(mwVideoObjectUrl);mwVideoObjectUrl=URL.createObjectURL(f);const v=document.getElementById('mwVideoPreview');v.src=mwVideoObjectUrl;v.style.display='block';v.onloadedmetadata=()=>{document.getElementById('mwTrimEnd').value=Math.min(15,Math.floor(v.duration*10)/10);setMessage('mwVideoStatus','Video ready · '+v.videoWidth+'×'+v.videoHeight+' · '+v.duration.toFixed(1)+' seconds.');};});
+async function processLocalVideo(){
+ const file=document.getElementById('mwVideoFile').files?.[0],start=Number(document.getElementById('mwTrimStart').value),end=Number(document.getElementById('mwTrimEnd').value),btn=document.getElementById('mwProcessVideo');
+ if(!file){setMessage('mwVideoStatus','Choose a video first.');return}
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start){setMessage('mwVideoStatus','Enter a valid start and end time.');return}
+ btn.disabled=true;setMessage('mwVideoStatus','Loading the local video engine. Keep this tab open…');
+ try{
+  if(!mwFfmpeg){
+   const mod=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js');
+   const util=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
+   mwFfmpeg=new mod.FFmpeg();mwFfmpeg.on('progress',({progress})=>setMessage('mwVideoStatus','Processing locally · '+Math.round((progress||0)*100)+'%'));
+   const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+   await mwFfmpeg.load({coreURL:await util.toBlobURL(core+'/ffmpeg-core.js','text/javascript'),wasmURL:await util.toBlobURL(core+'/ffmpeg-core.wasm','application/wasm')});
+   window.mwFfmpegUtil=util;
+  }
+  const util=window.mwFfmpegUtil,ext=file.type==='video/webm'?'webm':(file.type==='video/quicktime'?'mov':'mp4'),input='input.'+ext,output='milky-way-export.mp4';
+  await mwFfmpeg.writeFile(input,await util.fetchFile(file));
+  const duration=end-start;
+  await mwFfmpeg.exec(['-ss',String(start),'-i',input,'-t',String(duration),'-c:v','libx264','-preset','ultrafast','-c:a','aac','-movflags','+faststart',output]);
+  const bytes=await mwFfmpeg.readFile(output),blob=new Blob([bytes.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob),link=document.getElementById('mwVideoDownload');
+  if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.dataset.url=url;link.href=url;link.hidden=false;setMessage('mwVideoStatus','Export complete. Download your edited MP4.');
+  await mwFfmpeg.deleteFile(input);await mwFfmpeg.deleteFile(output);
+ }catch(e){setMessage('mwVideoStatus','Could not process this clip: '+(e?.message||'unsupported codec or device memory limit')+'. Try a shorter MP4 clip.')}
+ finally{btn.disabled=false}
+}
+function openAudioStudio(){document.getElementById('audioModal').classList.add('open')}
+function closeAudioStudio(){document.getElementById('audioModal').classList.remove('open')}
+async function loadAudioWave(){
+ const file=document.getElementById('mwAudioFile').files?.[0];if(!file){setMessage('mwAudioStatus','Choose an audio file first.');return}
+ try{
+  if(!window.WaveSurfer){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/wavesurfer.js@7.8.6/dist/wavesurfer.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
+  if(mwWave)mwWave.destroy();
+  mwWave=WaveSurfer.create({container:'#mwWaveform',waveColor:'#a6a6a6',progressColor:'#ff6a00',cursorColor:'#fff',height:90,barWidth:2,barGap:2,normalize:true});
+  await mwWave.loadBlob(file);setMessage('mwAudioStatus','Waveform ready · '+file.name);
+ }catch(e){setMessage('mwAudioStatus','Could not load audio: '+(e?.message||'unsupported format'))}
+}
+document.getElementById('mwAudioFile')?.addEventListener('change',loadAudioWave);
+function playAudioWave(){if(!mwWave){setMessage('mwAudioStatus','Choose an audio file first.');return}mwWave.playPause()}
+function resetAudioWave(){if(mwWave){mwWave.destroy();mwWave=null}document.getElementById('mwAudioFile').value='';document.getElementById('mwWaveform').innerHTML='';setMessage('mwAudioStatus','Choose an audio file to inspect its waveform.')}
 
 </script>
 </body></html>
