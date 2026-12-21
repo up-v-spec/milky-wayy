@@ -2,7 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050806"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ztmjdtysyiplehjsjrev.supabase.co https://*.paddle.com; frame-src 'self' https://*.paddle.com; media-src 'self' blob: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="MILKY WAY is your creative universe for AI image, video and audio generation, advanced editing, and building landing pages and portfolios.">
+<meta name="theme-color" content="#050806"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="MILKY WAY is one private creative universe to generate, edit and publish images, video, audio and websites.">
+<link rel="canonical" href="https://up-v-spec.github.io/milky-wayy/">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./assets/milky-way-mark.svg">
+<meta property="og:site_name" content="MILKY WAY">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MILKY WAY — Your Creative Universe">
+<meta property="og:description" content="Imagine, design, compose and publish — connected through one private creative workspace.">
+<meta property="og:url" content="https://up-v-spec.github.io/milky-wayy/">
+<meta property="og:image" content="https://up-v-spec.github.io/milky-wayy/assets/og-milky-way.svg">
+<meta property="og:image:secure_url" content="https://up-v-spec.github.io/milky-wayy/assets/og-milky-way.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MILKY WAY creative universe with a glowing emerald spiral galaxy on a deep black background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MILKY WAY — Your Creative Universe">
+<meta name="twitter:description" content="One private creative workspace for images, video, audio and web design.">
+<meta name="twitter:image" content="https://up-v-spec.github.io/milky-wayy/assets/og-milky-way.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ztmjdtysyiplehjsjrev.supabase.co https://*.paddle.com; frame-src 'self' https://*.paddle.com; media-src 'self' blob: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="MILKY WAY is your creative universe for AI image, video and audio generation, advanced editing, and building landing pages and portfolios.">
 <link rel="canonical" href="https://up-v-spec.github.io/milky-wayy/">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/milky-way-mark.svg">
@@ -118,10 +138,20 @@ header .brand{flex:0 0 auto}header nav{gap:clamp(8px,2vw,24px);flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 header .brand{direction:ltr;unicode-bidi:isolate;white-space:nowrap;flex-shrink:0}.hero p{direction:inherit;text-align:center;max-width:680px;line-height:1.9}.hero h1 span{unicode-bidi:isolate;display:inline-block}.hero{padding-inline:12px}@media(max-width:600px){header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:10px 14px}header .brand{grid-column:1;grid-row:1}header #languageSelect{grid-column:2;grid-row:1;max-width:126px}header>.btn{grid-column:1/-1;grid-row:2;justify-self:stretch;text-align:center}header nav{display:none}.hero{min-height:0;padding:24px 0 42px}.hero-orbit{width:min(66vw,250px);height:min(66vw,250px);margin-bottom:18px}.hero h1{font-size:clamp(35px,9vw,48px);line-height:1.18;margin:14px auto}.hero p{font-size:15px;max-width:34rem;margin:0 auto 22px}.hero .actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero .actions .btn{padding:11px 8px;font-size:12px}}
+
+/* Brand, bilingual hero and metadata refinements */
+.brand{direction:ltr!important;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-wordmark{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:900;letter-spacing:.13em;font-size:15px}
+.brand-wordmark span{color:var(--emerald-bright)}
+.hero h1{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.hero h1>span{direction:auto;unicode-bidi:isolate}
+.hero>p{max-width:650px;text-wrap:pretty;overflow-wrap:anywhere}
+#languageSelect{color:var(--white);min-height:40px}
+@media(max-width:600px){.brand-wordmark{font-size:13px}.hero h1{font-size:clamp(34px,9.5vw,48px)}}
 </style>
 </head>
 <body>
-<header><select id="languageSelect" aria-label="Language" class="field" style="width:auto;max-width:130px;margin:0;padding:7px;background:#101010;border-color:#292929"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="fa">فارسی</option></select><a class="brand" href="#"><img src="./assets/milky-way-mark.svg" alt="" style="width:39px;height:32px;object-fit:contain;vertical-align:middle;margin-inline-end:9px">MILKY<span> WAY</span></a><nav><a href="#studio">Studio</a><a href="#workspace">My projects</a><a href="#about">About</a></nav><a class="btn small" href="#workspace">Open workspace</a></header>
+<header><select id="languageSelect" aria-label="Language" class="field" style="width:auto;max-width:130px;margin:0;padding:7px;background:#101010;border-color:#292929"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="fa">فارسی</option></select><a class="brand" href="#" aria-label="MILKY WAY home"><img src="./assets/milky-way-mark.svg" alt="" style="width:39px;height:32px;object-fit:contain;vertical-align:middle;margin-inline-end:9px"><b class="brand-wordmark">MILKY <span>WAY</span></b></a><nav><a href="#studio">Studio</a><a href="#workspace">My projects</a><a href="#about">About</a></nav><a class="btn small" href="#workspace">Open workspace</a></header>
 <main>
 <section class="hero"><div class="eyebrow">ONE CREATIVE UNIVERSE · 01</div><div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><img src="./assets/milky-way-mark.svg" alt=""></div><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i></div><h1>Your universe.<br><span>Your creative gravity.</span></h1><p>A new space to imagine, design, compose and publish — connected through one private creative workspace.</p><div class="actions"><a class="btn" href="#studio">Explore the studio</a><a class="btn secondary" href="#workspace">My workspace</a></div></section>
 <section id="studio"><div class="section-head"><div><div class="eyebrow">THE CREATIVE TOOLKIT</div><h2>Everything starts here.</h2></div><p>One workspace. Many possibilities.</p></div>
