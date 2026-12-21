@@ -47,3 +47,9 @@ See [DEPLOYMENT.md](DEPLOYMENT.md). GitHub Pages must be enabled with **Source =
 - No load test or capacity benchmark has been run. Do not treat the current free hosting configuration as proven for high traffic.
 - Before a public launch, add automated browser/API tests, server-side upload MIME/signature and size enforcement, rate limits at the edge, monitoring/alerts, backups, and a staged load test. Increase Supabase and provider capacity based on measured usage.
 - A GitHub Actions run for the latest commits was not returned by the connected repository status lookup, so deployment success is not yet confirmed.
+
+
+## Quality and performance checks
+- GitHub Actions validates inline JavaScript syntax, duplicate HTML IDs, auth recovery hooks, media editor hooks and the emerald brand palette.
+- A conservative k6 smoke test runs 10 virtual users for 30 seconds against the public homepage. This is a basic static-site latency/availability check, not a full backend stress test.
+- Android/Chrome manual test matrix: 360px and 412px viewport widths; account sign-in, email confirmation, password recovery, modal scrolling, image upload/edit/export, audio multi-track playback/recording, video trim, and page-builder save/export.
