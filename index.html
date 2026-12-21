@@ -462,7 +462,7 @@ function setLanguage(lang){
  const email=document.getElementById('email'),password=document.getElementById('password');
  if(email)email.placeholder=ui[3];if(password&&!password.value)password.placeholder=ui[4];
  const about=document.querySelector('nav a:last-child');if(about)about.textContent=ui[5];
- const titles=document.querySelectorAll('.tool h3');const mapped=[7,7,9,8,11,10];titles.forEach((el,i)=>{if(mapped[i]!==undefined)el.textContent=a[mapped[i]]});
+ const titles=document.querySelectorAll('#studio .tool h3');const mapped=[7,7,9,8,9,7,11,10];titles.forEach((el,i)=>{if(mapped[i]!==undefined)el.textContent=a[mapped[i]]});
  const create=document.querySelector('#projectPanel .formrow button');if(create)create.textContent='＋ '+a[12];
  const upload=document.querySelector('.upload-row button');if(upload)upload.textContent=a[13];
  const open=document.querySelector('header .btn');if(open)open.textContent=a[14];
