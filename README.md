@@ -14,7 +14,7 @@ A mobile-first creative workspace for image, video, audio and web creation, with
 - GrapesJS landing-page and portfolio builder with reusable blocks, project save/reopen and standalone HTML export.
 - AI generation routed through the authenticated Supabase Edge Function `creative-generate`: FLUX image, Kling video and ElevenLabs speech. Actual generation requires configured provider secrets, provider account availability and quota.
 - Paddle checkout and webhook Edge Functions are deployed; paid-plan activation must be verified with a real sandbox transaction and signed webhook before being treated as production-ready.
-- PWA manifest and service worker for Android installation (shell cache v10).
+- PWA manifest and service worker for Android installation (shell cache v12).
 
 ## Current limitations
 
@@ -80,5 +80,5 @@ The workflow also checks the neon emerald palette, responsive overflow protectio
 - Standardized the callback URL to the deployed GitHub Pages path.
 - Localized core authentication controls and input placeholders across the 20 supported locale choices, including RTL direction for Arabic, Persian and Urdu.
 - Added CI regression checks for signup, password login, confirmation resend, password recovery and localized auth controls.
-- Bumped the PWA shell cache to v10 so installed clients fetch the updated authentication UI.
+- Bumped the PWA shell cache to v12 so installed clients fetch the updated authentication UI.
 - Public signup email delivery remains dependent on verified SMTP configuration; the hosted default email service has strict sending limits and recipient restrictions.
