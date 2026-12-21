@@ -73,7 +73,7 @@ jobs:
               "no escaped source line break": r"\nfunction openPortfolioBuilder" not in html,
               "single video modal outside page export": html.count('id="videoModal"') == 1 and html.index('id="videoModal"') > html.index("function exportBuilder"),
               "single audio modal outside page export": html.count('id="audioModal"') == 1 and html.index('id="audioModal"') > html.index("function exportBuilder"),
-              "PWA cache version bumped": "milky-way-shell-v9" in Path("sw.js").read_text(encoding="utf-8"),
+              "PWA cache version bumped": "milky-way-shell-v10" in Path("sw.js").read_text(encoding="utf-8"),
               "no duplicate HTML IDs": len(re.findall(r"""\bid=["']([^"']+)["']""", html)) == len(set(re.findall(r"""\bid=["']([^"']+)["']""", html))),
               "audio and video controls have backing functions": all(name in html for name in ["function processLocalVideo()", "function resetVideoStudio()", "function loadAudioWave()", "function playAudioWave()"]),
               "password reset flow": "resetPasswordForEmail" in html and "function resetPassword()" in html,
