@@ -79,6 +79,8 @@ jobs:
               "password reset flow": "resetPasswordForEmail" in html and "function resetPassword()" in html,
               "multi-track audio mixer": "function playAudioMix()" in html and "function startAudioRecording()" in html,
               "layered image editor": "function addImageLayer()" in html and "function paintImageMask(e)" in html,
+              "web template presets": all(name in html for name in ["applyWebTemplate('creator')", "applyWebTemplate('product')", "applyWebTemplate('agency')"]),
+              "audio recording export": "function stopAudioRecording()" in html and 'id="mwAudioExport"' in html,
               "audio multi-file input": 'id="mwAudioFile" class="field" type="file" accept="audio/*" multiple' in html,
               "mobile overflow protections": "milky-way-responsive-fixes" in html and "overflow-x:hidden" in html,
               "audio export control": 'id="mwAudioExport"' in html,
