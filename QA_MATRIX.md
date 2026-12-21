@@ -17,10 +17,10 @@
 | Auth | Password recovery | Reset email and valid return URL |
 | Image | Base image and added layers | Layer selection, opacity, reorder, remove and mask brush behave correctly |
 | Image | Export and save | PNG downloads; signed-in user can save to private assets |
-| Audio | Two or more source files | Tracks load and play together with per-track gain and master volume |
-| Audio | Microphone recording | Permission prompt, capture, stop and local WebM export work where MediaRecorder is supported |
+| Audio | Two or more source files | Tracks load and play together; per-track gain values persist when playback starts, with master volume applied to the mix |
+| Audio | Microphone recording | Permission prompt, capture, stop, local WebM export and microphone-track cleanup work where MediaRecorder is supported |
 | Audio | Recording mix | Combined mix exports without clipping or silent tracks |
-| Video | Multiple clips | Add, reorder and remove clip entries; confirm export behavior and which clip is rendered |
+| Video | Multiple clips | Add, reorder and remove clip entries. Current export processes the first clip only; it does not composite the queue. |
 | Video | Trim and effects | Preview, trim and local MP4 export work within device memory limits |
 | Web | Landing page / portfolio | Templates load, blocks edit, projects save/reopen and HTML export works |
 | Storage | Upload and delete | Only the signed-in owner can access their own assets |
@@ -31,7 +31,7 @@
 - Successful authentication with a real user; use a dedicated QA account and never put its password in CI.
 - Live AI provider transactions; require configured provider secrets, available provider accounts and budget approval.
 - Paddle sandbox checkout and signed webhook round-trip; require sandbox credentials and a real test transaction.
-- True multi-track video compositing, transitions, titles and audio-preserving timeline render.
+- True multi-track video compositing, transitions, titles and audio-preserving timeline render. The current clip queue is an ordered list only; export currently processes the first clip.
 - Full image transforms (move, scale, rotate), selection tools and advanced retouching.
 - Custom-domain publishing, DNS and TLS verification.
 - Backend stress/capacity testing and monitoring under sustained load.
