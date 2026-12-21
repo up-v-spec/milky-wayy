@@ -19,6 +19,8 @@ The frontend uses the Supabase project URL and a publishable key. Publishable ke
 
 ## Important limitations
 - Email confirmation may be required depending on the Supabase Auth setting.
-- No image, audio or video generation provider is connected yet.
-- No worker can update job status or write usage events yet; those operations are intentionally reserved for server-side credentials.
-- The shared project has pre-existing security warnings on unrelated functions and Auth configuration. These were not changed because they may belong to the original app. Review them before relying on this shared project for sensitive production workloads.
+- Supabase Edge Functions currently deployed: `creative-generate` (JWT required), `paddle-checkout` (JWT required), and `paddle-webhook` (JWT verification disabled as required for provider callbacks; the handler must validate the Paddle signature itself).
+- `creative-generate` routes image, video and speech jobs to external providers. Live generation still depends on valid server-side provider secrets, available provider credits and a successful authenticated end-to-end test.
+- `paddle-checkout` and `paddle-webhook` are deployed, but successful payment processing and subscription activation must be verified with Paddle sandbox events before production use.
+- The private Storage bucket enforces a 50 MiB maximum and an allowlist of supported MIME types; browser-side file signature checks are additional defense in depth, not a substitute for server-side validation.
+- The shared Supabase project has security advisor findings outside the MILKY WAY tables: leaked-password protection is disabled, a pre-existing `persist_scan_with_results` SECURITY DEFINER RPC is executable by authenticated users, and `mw_billing_webhook_events` has RLS enabled with no client policies (server-only access). The unrelated RPC and Auth setting were not modified to avoid changing another app's behavior. Review and remediate these findings before sensitive production use.
